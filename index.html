@@ -125,7 +125,7 @@ html.cno-inv #invAddD,html.cno-inv #invDef,html.cno-inv #invDefS,html.cno-inv #i
 .ptbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px;-webkit-overflow-scrolling:touch}.ptbar button{flex:none;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}.ptbar button b{margin-left:4px}.ptbar button.on{background:#0f2a4f;color:#fff;border-color:#0f2a4f}
 .ptg{margin:0 0 12px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}.ptg>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:12px 14px;background:#0f2a4f;color:#fff}.ptg>summary::-webkit-details-marker{display:none}.ptg>summary::after{content:"▾";margin-left:auto;font-size:18px}.ptg:not([open])>summary::after{content:"▸"}
 .ptn{font-weight:800;font-size:15px;flex:1 1 100%;color:#fff}.ptc{font-size:13px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;padding:2px 9px;border-radius:999px}.ptb{font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px}.ptb-r{background:#d32f2f;color:#fff}.ptb-y{background:#ffd25a;color:#3a2600}.ptb-b{background:#fff;color:#0f2a4f}.ptg>.pc{margin:10px}
-html,body{overscroll-behavior-y:contain}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"></head><body>
+html,body{overscroll-behavior-y:contain}#tjHint.tjbad{display:block;margin-top:6px;padding:8px 10px;border-radius:8px;background:#fde2e2;color:#7a0b0b;font-weight:800;border:2px solid #d32f2f}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a4f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"></head><body>
 <header><div class="wm"><span class="langw"><button type="button" class="lang" id="langBtn">ID ▾</button> <button type="button" class="lang" id="modeBtn" title="Keluar / ganti akun">⇄</button> <button type="button" class="lang" id="pwBtn" title="Ganti password" hidden>🔑</button> <button type="button" class="lang syncb" id="syncBtn" title="Sinkron dengan server"><span class="sic">⟳</span><b id="syncN"></b></button><span class="langm" id="langMenu" hidden><button type="button" data-lang="id">ID · Bahasa Indonesia</button><button type="button" data-lang="cn">CN · 中文</button></span></span><span class="notr">Develop by Taufiq Maulana Ishaq</span></div><div class="bar"><div class="logo" id="logo" role="img" aria-label="Logo KKS"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">  <defs>    <linearGradient id="g2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5fbf"/><stop offset="1" stop-color="#0a1f3d"/></linearGradient>    <linearGradient id="g2y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#f2a900"/></linearGradient>    <rect id="g2t" x="-3.6" y="-23" width="7.2" height="8" rx="1.5"/>  </defs>  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="url(#g2bg)"/>  <g transform="translate(32 26.5)" fill="url(#g2y)">    <use href="#g2t"/><use href="#g2t" transform="rotate(40)"/><use href="#g2t" transform="rotate(80)"/><use href="#g2t" transform="rotate(120)"/>    <use href="#g2t" transform="rotate(160)"/><use href="#g2t" transform="rotate(200)"/><use href="#g2t" transform="rotate(240)"/><use href="#g2t" transform="rotate(280)"/><use href="#g2t" transform="rotate(320)"/>    <circle r="16.5"/>    <circle r="12.6" fill="#0f2a4f"/>  </g>  <text x="32" y="30.7" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="10.5" letter-spacing=".3" fill="#ffd25a">KKS</text>  <!-- kunci pas mendatar di bawah roda gigi -->  <g transform="translate(32 53.5) rotate(-8)">    <rect x="-15" y="-2.3" width="30" height="4.6" rx="2.2" fill="#fff"/>    <circle cx="-17.5" r="5.6" fill="#fff"/><circle cx="17.5" r="5.6" fill="#fff"/>    <rect x="-24.5" y="-2.1" width="7.6" height="4.2" rx="1" fill="#123866"/>    <rect x="16.9" y="-2.1" width="7.6" height="4.2" rx="1" fill="#123866"/>  </g>  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="none" stroke="#ffd25a" stroke-opacity=".7" stroke-width="1.6"/></svg></div><h1>Site KKS<small class="hsub-def">Laporan Job Service · kirim ke WhatsApp / WeChat · tanda * wajib diisi</small><small class="hsub-cust notr" id="hsubCust"></small></h1></div><nav class="htabs"><a href="#laporan" data-view="laporan" class="on" title="Report"><span class="tl">Report</span><span class="dots">⋮</span></a><a href="#rekap" data-view="rekap">DailyAct <b id="rcount"></b></a><a href="#rencana" data-view="rencana">Service</a><a href="#next" data-view="next">Next Service</a><a href="#stok" data-view="stok">Stock part <b id="invBadge"></b></a><a href="#pop" data-view="pop">Populasi</a><a href="#hmh" data-view="hmh">⏱ HM unit</a><a href="#tim" data-view="tim">👥 Tim</a><a href="#so" data-view="so" class="tadm">🔑 Admin</a></nav></header>
 <div id="entry" hidden><div class="ebox">
  <div id="eChoose">
@@ -456,7 +456,7 @@ function simInstall(S){simUninstall();
 (function(){let S=null;try{S=JSON.parse(sessionStorage.getItem("lj_sim")||"null")}catch(e){}if(S)simInstall(S)})();
 </script>
 <script>
-const APP_VER=2026112607; // naikkan setiap rilis versi baru
+const APP_VER=2026112701; // naikkan setiap rilis versi baru
 (function verGuard(){let st=0;try{st=+localStorage.getItem("lj_ver")||0}catch(e){}
   if(st>APP_VER){document.addEventListener("DOMContentLoaded",()=>{});setTimeout(()=>{const d=document.createElement("div");d.id="oldver";
     d.innerHTML='<div><b>Versi formulir ini sudah lama</b><p>HP ini sudah pernah membuka versi yang lebih baru. Hapus file ini dan gunakan file <b>Laporan_Job_Service_KKS.html</b> terbaru.</p></div>';document.body.appendChild(d)},0);window.OLDVER=true}
@@ -502,7 +502,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function chips(id,items,type){$(id).innerHTML=items.map(v=>`<label class="chip"><input type="${type}" name="${id}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}
 chips("warranty",GROUPS.warranty,"radio");chips("tjob",GROUPS.tjob,"radio");chips("status",GROUPS.status,"radio");
 $("custs").innerHTML=[...new Set(UNITS.map(r=>r[5]).filter(Boolean))].sort().map(c=>`<option value="${esc(c)}">`).join("");
-const norm=x=>String(x||"").toUpperCase().replace(/\s+/g,"");
+const INVIS=/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/g;const norm=x=>String(x||"").replace(INVIS,"").toUpperCase().replace(/\s+/g,"");
 const bySN=new Map(UNITS.map(r=>[norm(r[0]),r]));
 
 const radio=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:""};
@@ -673,10 +673,11 @@ function applyJob(){
   const t=radio("tjob")||v("tjobx"),d=MECH()?detailFor(t):"",f=$("djobx").closest(".f");
   if(d){$("djobx").value=d;f.classList.add("dja")}else if(f.classList.contains("dja")){$("djobx").value="";f.classList.remove("dja")}
 }
+function psMis(){const h=parseFloat(v("hm")),j=String(radio("tjob")||v("tjobx")).toUpperCase(),p=/^PS\s*\d+\s*H/.test(j)?psHours(j):0;if(!(h>0)||!p||h<150)return null;const n=Math.round(h/250)*250;return Math.abs(h-p)>150?{h,p,n}:null}
 function hmHint(){
   const h=parseFloat(v("hm"));let t="";
   if(h>0){const n=h<150?50:Math.round(h/250)*250;if(n&&Math.abs(h-n)<=100)t=`Saran dari HM ${h}: PS${n}H`}
-  $("tjHint").textContent=t;
+  const m=psMis(),el=$("tjHint");el.textContent=m?`⚠ Type Job PS${m.p}H tidak cocok dengan HM ${m.h}. Seharusnya sekitar PS${m.n}H — cek lagi.`:t;el.classList.toggle("tjbad",!!m);
 }
 function jobTitle(){
   const t=String(radio("tjob")||v("tjobx")).trim().toUpperCase();if(!t)return "";
@@ -775,6 +776,8 @@ function fresh(keep){
   document.querySelector("input[name=status][value=Finish]").checked=true;
   document.querySelectorAll(".auto-able").forEach(e=>e.classList.remove("auto"));$("djobx").closest(".f").classList.remove("dja");$("unitHint").textContent="";$("tjHint").textContent="";PXK="";PXS=pxNew();RS_T=false;MPRS="";{const c=$("bdChk");if(c){c.checked=false;delete c.dataset.seen;$("bdFrom").value="";$("bdWhy").value="";$("bdSt").value="ONPROG"}}{const b=$("mpBar");if(b)b.hidden=true}PXPLUS=false;try{localStorage.removeItem("lj_pxd")}catch(e){}
 }
+let CHKPS="";
+document.addEventListener("change",e=>{if(e.target.name==="tjob")hmHint()});document.addEventListener("input",e=>{const t=e.target;if(t.id==="tjobx"||t.id==="hm")hmHint();if((t.tagName==="INPUT"||t.tagName==="TEXTAREA")&&/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/.test(t.value)){const p=t.selectionStart;t.value=t.value.replace(INVIS,"");try{t.setSelectionRange(p-1,p-1)}catch(er){}if(t.id==="snunit")try{autoSN()}catch(er){}}});
 function check(){
   const need=[["mech","Nama mekanik"],["snunit","SN Unit"],["unit","No Unit"],["date","Date"],["cust","Customer Name"]];let miss=[];
   document.querySelectorAll(".f.err").forEach(e=>e.classList.remove("err"));
@@ -783,6 +786,7 @@ function check(){
   if(!radio("status"))miss.push("Status Job");
   {const c=$("bdChk");if(c&&c.checked&&!$("bdWrap").hidden&&!v("bdWhy").trim()){miss.push("Alasan breakdown");$("bdWhy").closest(".f").classList.add("err")}}
   if(miss.length){toast("Belum diisi: "+miss.join(", "));return false}
+  {const m=psMis(),k=m?m.p+"|"+m.h:"";if(m&&CHKPS!==k){CHKPS=k;hmHint();$("tjHint").scrollIntoView({block:"center"});toast(`⚠ Type Job PS${m.p}H tidak cocok dengan HM ${m.h} (seharusnya sekitar PS${m.n}H). Perbaiki, atau tap sekali lagi untuk tetap kirim.`);return false}}
   return true;
 }
 /* konfirmasi di dalam halaman (confirm() bawaan sering diblokir di viewer HTML / WhatsApp) */
@@ -797,7 +801,7 @@ document.addEventListener("change",e=>{if(e.target.name==="tjob"){$("tjobx").val
 
 /* --- input manual dari teks laporan WA (khusus owner) --- */
 const MPK={"no unit":"unit","unit":"unit","date":"date","tanggal":"date","no so":"so","no borrowing":"borrow","customer name":"cust","customer":"cust","pic":"pic","no hp":"hp","lokasi":"lok","branch":"branch","jarak":"jarak","industry":"ind","warranty":"@warranty","type job":"@tjob","detail job":"djobx","type unit":"tunit","sn unit":"snunit","sn engine":"sneng","sn chasis":"snchs","sn chassis":"snchs","hm":"hm","mechanic":"mech","mekanik":"mech","call cust req":"call","time departure":"tdep","time arrived":"tarr","time finished":"tfin","arrive office":"toff","status job":"@status","back log part":"backlog","backlog part":"backlog","noted":"noted","reason":"@reason","kendala":"kendala"};
-function mpParse(t){const o={},ML=["noted","kendala","backlog","djobx","@reason"];let last=null;
+function mpParse(t){t=String(t||"").replace(INVIS,"");const o={},ML=["noted","kendala","backlog","djobx","@reason"];let last=null;
   String(t||"").replace(/```/g,"").split(/\r?\n/).forEach(raw=>{const ln=raw.replace(/^[\s*_~]+|[\s*_~]+$/g,"");if(!ln)return;
     const m=ln.match(/^([A-Za-z][A-Za-z .\/]*?)\s*[:=：]\s*(.*)$/);
     if(m){const k=m[1].toLowerCase().replace(/\s+/g," ").replace(/[.\s]+$/,"");const f=MPK[k];if(f){o[f]=m[2].trim();last=f;return}}
