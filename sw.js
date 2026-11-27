@@ -1,5 +1,5 @@
-// Site KKS service worker · versi 2026112709
-const C="kks-2026112709";const CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+// Site KKS service worker · versi 2026112714
+const C="kks-2026112714";const CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // selalu ambil versi terbaru dari internet; kalau tidak ada sinyal pakai salinan terakhir
