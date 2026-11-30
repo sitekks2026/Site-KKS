@@ -405,7 +405,7 @@ html,body{overscroll-behavior-y:contain}#tjHint.tjbad{display:block;margin-top:6
 <section class="osec-ap" data-apsub="part"><h2><b>📦</b>Approval PN baru</h2><div class="g"><div class="f s3"><span class="hn">PN baru yang ditambahkan mekanik saat edit part. Setelah disetujui, PN masuk ke daftar part standar untuk type unit &amp; service tersebut.</span></div><div class="f s3" id="pnApList"></div>
  <div class="f s3"><details id="pnNames"><summary>📋 Daftar nama part (bisa diedit)</summary><div id="pnNameList" class="jkl" style="grid-template-columns:1fr 1.4fr;margin-top:8px"></div><div class="mini" style="margin-top:8px"><button type="button" class="pri2" id="pnNameSave">Simpan nama part</button></div></details></div></div></section>
 <section class="osec-ap" data-apsub="blk"><h2><b>⏳</b>Permintaan hapus pending part</h2><div class="g"><div class="f s3"><span class="hn">Mekanik / customer meminta menghapus back log part (dengan alasan). Setujui supaya hilang dari daftar Pending part semua HP. Supervisor / planner customer yang meminta izin bisa diberi kuasa menyetujui untuk PT-nya sendiri.</span></div><div class="f s3" id="bkApList"></div></div></section>
-<section class="osec-ap" data-apsub="svc"><h2><b>🛠</b>Approval service (selisih &lt; 200 HM)</h2><div id="apList" class="g"></div></section>
+<section class="osec-ap" data-apsub="svc"><h2><b>🛠</b>Approval service (selisih &lt; 200 HM / Type Job tidak cocok)</h2><div id="apList" class="g"></div></section>
 <section class="osec-so"><h2><b>⚙</b>Server Google Sheets</h2><div class="g">
  <div class="f s2"><label for="srvUrl">URL Web App Apps Script</label><input id="srvUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
  <div class="f"><label>&nbsp;</label><button type="button" id="srvSave" class="pri2">Simpan &amp; uji</button></div>
@@ -457,7 +457,7 @@ function simInstall(S){simUninstall();
 (function(){let S=null;try{S=JSON.parse(sessionStorage.getItem("lj_sim")||"null")}catch(e){}if(S)simInstall(S)})();
 </script>
 <script>
-const APP_VER=2026113017; // naikkan setiap rilis versi baru
+const APP_VER=2026113018; // naikkan setiap rilis versi baru
 (function verGuard(){let st=0;try{st=+localStorage.getItem("lj_ver")||0}catch(e){}
   if(st>APP_VER){document.addEventListener("DOMContentLoaded",()=>{});setTimeout(()=>{const d=document.createElement("div");d.id="oldver";
     const web=/^https?:/.test(location.protocol);d.innerHTML=web?'<div><b>Versi lama masih tersimpan di HP</b><p>Tap tombol di bawah untuk memuat versi terbaru dari internet.</p><button type="button" id="oldGo" style="margin-top:10px;padding:12px 18px;font-weight:800;font-size:16px;border-radius:10px;border:0;background:#ffd25a;color:#3a2600">⟳ Muat versi terbaru</button><p style="font-size:13px;margin-top:12px">Kalau masih muncul, tutup aplikasi sepenuhnya lalu buka lagi.</p></div>':'<div><b>Versi formulir ini sudah lama</b><p>HP ini sudah pernah membuka versi yang lebih baru. Hapus file ini dan gunakan file <b>Laporan_Job_Service_KKS.html</b> terbaru.</p></div>';document.body.appendChild(d);
@@ -572,7 +572,7 @@ const REC={all(){return ST.get("lj_rec")||[]},put(a){ST.set("lj_rec",a);updCount
 function record(){
   const f={};TEXT.forEach(k=>f[k]=v(k));["warranty","tjob","status"].forEach(k=>f[k]=radio(k));
   const r={id:Date.now(),date:v("date"),cust:v("cust").toUpperCase(),unit:v("unit").toUpperCase(),type:v("tunit").toUpperCase(),sn:norm(v("snunit")),job:(radio("tjob")||v("tjobx")).toUpperCase(),f};
-  r.uid=UIDK(r);r.dev=devId();if(MPAP)r.ap=1;else{const m=psMis();if(m&&!IS_OWN()){r.ap=2;r.psw=`PS${m.p}H vs HM ${m.h}`}}
+  r.uid=UIDK(r);r.dev=devId();if(MPAP)r.ap=1;else{const m=psMis();if(m){r.ap=2;r.psw=`PS${m.p}H vs HM ${m.h}`}}
   const a=REC.all(),i=a.findIndex(x=>(x.uid||UIDK(x))===r.uid);
   if(i>=0){r.id=a[i].id;r.o=a[i].o;a[i]=r}else a.push(r);REC.put(a);$("rdate").value=r.date;$("rdate2").value=r.date;
   queue(r);pxRecord(r);
@@ -791,7 +791,7 @@ function check(){
   if(miss.length){toast("Belum diisi: "+miss.join(", "));return false}
   {const m=psMis(),k=m?m.p+"|"+m.h:"";if(m){if(CHKPS!==k){CHKPS=k;CHKN=0}CHKN++;hmHint();$("tjHint").scrollIntoView({block:"center"});
     if(CHKN<3){toast(`⚠ Peringatan ${CHKN}/3 · Type Job PS${m.p}H tidak cocok dengan HM ${m.h} (seharusnya sekitar PS${m.n}H). Perbaiki dulu.${CHKN===2?" Tap sekali lagi = tetap kirim, tapi menunggu persetujuan Taufiq.":""}`);return false}
-    if(!IS_OWN())setTimeout(()=>toast(`⚠ Peringatan 3/3 · Laporan tetap dikirim ke server, tapi menunggu persetujuan Taufiq (PS${m.p}H vs HM ${m.h})`),400)}else{CHKPS="";CHKN=0}}
+    setTimeout(()=>toast(`⚠ Peringatan 3/3 · Laporan tetap dikirim ke server, tapi menunggu persetujuan Taufiq (PS${m.p}H vs HM ${m.h})`),400)}else{CHKPS="";CHKN=0}}
   return true;
 }
 /* konfirmasi di dalam halaman (confirm() bawaan sering diblokir di viewer HTML / WhatsApp) */
