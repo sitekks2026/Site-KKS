@@ -110,7 +110,7 @@ html.custm .htabs a[data-view=laporan],html.custm .htabs a[data-view=rekap]{disp
 .act .wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .act .cp{background:var(--acc2);border-color:var(--acc2);color:#0f2a4f}.act .fsrb{background:#fff;border:2px solid #b3261e;color:#8a1410;font-weight:800}
 .fsrv{position:fixed;inset:0;z-index:60;background:#eef2f7;overflow:auto;-webkit-overflow-scrolling:touch;color:#111}body.fsron{overflow:hidden}.fsrtop{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;padding:10px 12px;background:#0f2a4f;color:#fff}.fsrtop button{padding:7px 12px;font-weight:700;background:#fff;color:#0f2a4f;border:0;border-radius:8px}.fsrtop b{font-size:15px}
-.fsrbody{max-width:800px;margin:auto;padding:10px 12px 40px}.fsrh{font-size:13px;color:#33415c;margin:4px 0 8px}.fsrwrap{background:#fff;border:1px solid #9aa7b8;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.fsrbody{max-width:800px;margin:auto;padding:10px 12px 40px}.trialgo{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fff4d6;border:2px solid #b57900;color:#3a2600}.trialgo>div{flex:1}.trialgo b{display:block;font-size:15px}.trialgo span{display:block;font-size:13px;margin-top:2px}.trialgo button{padding:9px 12px;font-weight:800;background:#b57900;color:#fff;border:0;border-radius:10px;max-width:44%;line-height:1.2}.trialgo[hidden]{display:none}.fsrsrc{margin:2px 0 4px;padding:8px 10px;border-radius:8px;background:#e8f0fb;border:1.5px solid #2f5ea8;color:#0f2a4f;font-size:14px}.ri .fsrr{background:#fff;border:2px solid #b3261e;color:#8a1410;font-weight:800}.fsrh{font-size:13px;color:#33415c;margin:4px 0 8px}.fsrwrap{background:#fff;border:1px solid #9aa7b8;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .fsrsec{margin-top:12px;background:#fff;border:1.5px solid #c5cfdc;border-radius:12px;padding:12px}.fsrt{font-weight:800;color:#0f2a4f;margin-bottom:8px;font-size:15px}.fsrt .hn{font-weight:600;margin-left:6px;color:#0b6b38}
 .fsrrv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.fsrrv button{padding:8px 2px;font-size:11px;line-height:1.2;background:#f5f7fb;color:#1d2433;border:1.5px solid #8b97a8;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}.fsrrv button b{font-size:18px}.fsrrv button.on{background:#0f2a4f;color:#fff;border-color:#0f2a4f}
 .fsrpadw{position:relative;border:2px dashed #2f5ea8;border-radius:10px;background:#fff;height:170px;touch-action:none}.fsrpadw canvas{width:100%;height:170px;display:block;touch-action:none}.fsrpl{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#6b7686;font-size:13px;pointer-events:none;border-top:1.5px solid #c5cfdc;margin:0 24px;padding-top:4px}.fsrpadw.ink .fsrpl{display:none}
@@ -269,6 +269,7 @@ html,body{overscroll-behavior-y:contain}#tjHint.tjbad{display:block;margin-top:6
 </div></section>
 <div id="rkMain">
 <div class="mini" style="justify-content:flex-end;margin-bottom:8px"><button type="button" id="rkOut">Keluar 🔒</button></div>
+<div id="trialGo" class="trialgo" hidden></div>
 <div class="tabs rtabs" id="rtabs"><button type="button" data-rtab="harian" class="on">Rekap harian</button><button type="button" data-rtab="rentang">Rekap rentang</button></div>
 <section><h2><b>R</b><span id="rtitle">Rekap harian</span></h2><div class="g">
  <div class="f"><label for="rdate" id="rdlab">Tanggal</label><input type="date" id="rdate"></div>
@@ -465,7 +466,7 @@ function simInstall(S){simUninstall();
 (function(){let S=null;try{S=JSON.parse(sessionStorage.getItem("lj_sim")||"null")}catch(e){}if(S)simInstall(S)})();
 </script>
 <script>
-const APP_VER=2026120223; // naikkan setiap rilis versi baru
+const APP_VER=2026120226; // naikkan setiap rilis versi baru
 (function verGuard(){let st=0;try{st=+localStorage.getItem("lj_ver")||0}catch(e){}
   if(st>APP_VER){document.addEventListener("DOMContentLoaded",()=>{});setTimeout(()=>{const d=document.createElement("div");d.id="oldver";
     const web=/^https?:/.test(location.protocol);d.innerHTML=web?'<div><b>Versi lama masih tersimpan di HP</b><p>Tap tombol di bawah untuk memuat versi terbaru dari internet.</p><button type="button" id="oldGo" style="margin-top:10px;padding:12px 18px;font-weight:800;font-size:16px;border-radius:10px;border:0;background:#ffd25a;color:#3a2600">⟳ Muat versi terbaru</button><p style="font-size:13px;margin-top:12px">Kalau masih muncul, tutup aplikasi sepenuhnya lalu buka lagi.</p></div>':'<div><b>Versi formulir ini sudah lama</b><p>HP ini sudah pernah membuka versi yang lebih baru. Hapus file ini dan gunakan file <b>Laporan_Job_Service_KKS.html</b> terbaru.</p></div>';document.body.appendChild(d);
@@ -636,12 +637,18 @@ function setRTab(t){ST.set("lj_rtab",t);document.querySelectorAll("[data-rtab]")
   if(R&&(!v("rdate2")||v("rdate2")<v("rdate")))$("rdate2").value=v("rdate");renderRekap()}
 function rDates(){const [a,b]=rRange();return [...new Set(RKA().map(x=>x.date).filter(d=>d&&d>=a&&d<=b))].sort()}
 function buildRange(){return rDates().map(buildRekap).filter(Boolean).join("\n\n\n")}
+function trialGoDraw(){const el=$("trialGo");if(!el)return;const on=OWNP()||window.TRIAL;el.hidden=!on;if(!on)return;
+  el.innerHTML=window.TRIAL?`<div><b>🧪 Anda sedang di MODE TRIAL</b><span>Data server hanya dibaca. Laporan, approval, hapus, FSR di sini tidak mengubah server.</span></div><button type="button" id="trialOut">↩ Kembali ke aplikasi resmi</button>`
+   :`<div><b>🧪 Mode trial (khusus Taufiq)</b><span>Coba fitur dengan data server asli tanpa mengubah server.</span></div><button type="button" id="trialIn">Buka mode trial</button>`}
+document.addEventListener("click",e=>{const t=e.target.closest("#trialIn,#trialOut");if(!t)return;const web=/^https?:/.test(location.protocol);
+  if(!web)return toast(t.id==="trialIn"?"Buka file Laporan_KKS_TRIAL.html, atau buka link sitekks2026.github.io/Site-KKS/trial.html":"Tutup file trial ini lalu buka aplikasi resmi");
+  location.href=location.pathname.replace(/[^/]*$/,"")+(t.id==="trialIn"?"trial.html":"index.html")});
 function renderRekap(){
-  renderSummary();const ds=rDates();
+  trialGoDraw();renderSummary();const ds=rDates();
   if(!ds.length){$("rlist").innerHTML='<p class="empty">Belum ada laporan di tanggal ini.</p>';$("rout").textContent="";return}
   $("rlist").innerHTML='<div class="rg">'+ds.map(d=>{const a=RKA().filter(x=>x.date===d).sort((x,y)=>x.id-y.id),g=new Map();
     a.forEach(x=>{const k=shortCust(x.cust);if(!g.has(k))g.set(k,[]);g.get(k).push(x)});
-    return (ds.length>1?`<h3 class="rd">${fdate(d)}</h3>`:"")+[...g].map(([k,l])=>`<h3>#PT ${esc(k)}</h3>`+l.map(x=>`<div class="ri"><span>${esc(x.unit)}${x.type?" ("+esc(x.type)+")":""} = ${esc(x.job)}${x.rk?' <b class="warn" title="Belum ada laporan lengkap (SN/HM/SO)">⚠</b>':""}</span>${x.rk?`<button type="button" class="pri2" data-lk="${esc(x.uid)}">Lengkapi</button>`:""}${!x.srv||SOKEY?`<button type="button" data-del="${esc(x.uid||String(x.id))}">Hapus</button>`:""}</div>`).join("")).join("")}).join("")+'</div>';
+    return (ds.length>1?`<h3 class="rd">${fdate(d)}</h3>`:"")+[...g].map(([k,l])=>`<h3>#PT ${esc(k)}</h3>`+l.map(x=>`<div class="ri"><span>${esc(x.unit)}${x.type?" ("+esc(x.type)+")":""} = ${esc(x.job)}${x.rk?' <b class="warn" title="Belum ada laporan lengkap (SN/HM/SO)">⚠</b>':""}</span>${x.rk?`<button type="button" class="pri2" data-lk="${esc(x.uid)}">Lengkapi</button>`:""}${OWNP()&&!x.rk&&x.uid?`<button type="button" class="fsrr" data-fsr="${esc(x.uid)}">📝 FSR</button>`:""}${!x.srv||SOKEY?`<button type="button" data-del="${esc(x.uid||String(x.id))}">Hapus</button>`:""}</div>`).join("")).join("")}).join("")+'</div>';
   $("rout").textContent=buildRange();
 }
 function updCount(){const n=REC.all().filter(x=>x.date===today()).length,sv=ST.get("lj_rkseen")||{};const nw=sv.d===today()?Math.max(0,n-(sv.n||0)):n;$("rcount").textContent=nw||"";$("rcount").title=nw?nw+" laporan baru hari ini":""}
@@ -869,7 +876,7 @@ $("rpre").onclick=e=>{const b=e.target.closest("[data-pre]");if(!b)return;const 
   if(k==="7"){const d=new Date();d.setDate(d.getDate()-6);a=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   if(k==="m")a=t.slice(0,8)+"01";$("rdate").value=a;$("rdate2").value=t;renderRekap()};{const m=ST.get("lj_rmode");if(m){const e=document.querySelector(`input[name=rmode][value="${m}"]`);if(e)e.checked=true}}
 document.querySelectorAll("input[name=rmode]").forEach(e=>e.addEventListener("change",()=>{ST.set("lj_rmode",rMode());renderRekap()}));
-$("rlist").onclick=e=>{const lk=e.target.dataset.lk;if(lk){const x=SEED.find(r=>r.uid===lk);if(x)lengkapi(x);return}const id=e.target.dataset.del;if(!id)return;delRec(id)};
+$("rlist").onclick=e=>{const fu=e.target.dataset.fsr;if(fu){if(!OWNP())return;const x=RKA().find(r=>r.uid===fu);if(x)fsrOpen(x);else toast("Laporan tidak ditemukan");return}const lk=e.target.dataset.lk;if(lk){const x=SEED.find(r=>r.uid===lk);if(x)lengkapi(x);return}const id=e.target.dataset.del;if(!id)return;delRec(id)};
 async function delRec(id){const x=RKA().find(r=>(r.uid||String(r.id))===id);if(!x)return;
   if(!await ask(`Hapus laporan ini?\n\n${x.unit} = ${x.job}\nTanggal ${fdate(x.date)}${(x.f||{}).hm?" · HM "+x.f.hm:""}${(x.f||{}).so?" · SO "+x.f.so:""}\n\nLaporan dihapus dari DailyAct, SO dan Service di semua HP.`))return;
   if(x.uid&&SRV()&&SOKEY){try{const j=await api({action:"delete",key:SOKEY,uid:x.uid,info:`${x.unit} = ${x.job} · ${fdate(x.date)}${(x.f||{}).hm?" · HM "+x.f.hm:""}${(x.f||{}).so?" · SO "+x.f.so:""}`});if(j&&j.pending)return toast(PENDMSG)}catch(err){if(!/tidak ditemukan|not found/i.test(err.message))return toast("Gagal menghapus: "+err.message)}}
@@ -1975,8 +1982,9 @@ const SERVER_URL="https://script.google.com/macros/s/AKfycbyorZwPEf1mbyahPToOs3J
 const SRV=()=>{const u=ST.get("lj_srv")||SERVER_URL;return /^https:\/\/script\.google(usercontent)?\.com\//.test(u)?u:""};
 let SOD=null;
 const SIMW=new Set(["save","delete","pset","hmset","jkset","approve","override","creg","cset","sreg","sset","chpass","cpass","unset","psset","nameset","pnset","uset","auth2","login","clogin"]);
-function SJ(){try{return JSON.parse(sessionStorage.getItem("lj_simj")||"null")||{}}catch(e){return {}}}
-function SJset(J){try{sessionStorage.setItem("lj_simj",JSON.stringify(J))}catch(e){}}
+const SJS=()=>window.TRIAL?localStorage:sessionStorage;
+function SJ(){try{return JSON.parse(SJS().getItem("lj_simj")||"null")||{}}catch(e){return {}}}
+function SJset(J){try{SJS().setItem("lj_simj",JSON.stringify(J))}catch(e){}}
 function simWrite(b){const J=SJ(),o=(k)=>J[k]=J[k]||{};const a=b.action,res={ok:true,sim:1,updated:false};
   if(a==="save"&&b.record&&b.record.uid){o("save")[b.record.uid]=b.record}
   else if(a==="approve")o("ap")[b.uid]=b.ap===-1?-1:1;
@@ -2007,7 +2015,11 @@ async function api(body){if(window.SIM){if(SIMW.has(body.action)){await new Prom
     const r=await fetch(SRV(),{method:"POST",body:JSON.stringify(b2),redirect:"follow"});let j=await r.json();if(!j.ok)throw new Error(j.error||"gagal");
     if(act==="cust"){const cs=window.SIM.cs;j=simMerge("history",j);j.items=(j.items||[]).filter(x=>shortCust(x.cust||"")===cs);return j}
     return simMerge(act,j,body)}
-  const B=apiAuth(body),r=await fetch(SRV(),{method:"POST",body:JSON.stringify(B),redirect:"follow"});const j=await r.json();if(!j.ok){apiErr(j.error,B.tok);throw new Error(j.error||"gagal")}
+  /* MODE TRIAL: hanya membaca server; semua perubahan disimpan di HP saja */
+  const TRR=["cfg","mget","ping","history","clogin","clist","pget","unget","psget","ulist","slist","jkget","hmget","cust","auth2","login","list"];
+  if(window.TRIAL&&!TRR.includes(body.action)){await new Promise(r=>setTimeout(r,120));return Object.assign({items:[],records:[],used:[],pn:[]},simWrite(body))}
+  const B=apiAuth(body),r=await fetch(SRV(),{method:"POST",body:JSON.stringify(B),redirect:"follow"});let j=await r.json();if(!j.ok){apiErr(j.error,B.tok);throw new Error(j.error||"gagal")}
+  if(window.TRIAL)j=simMerge(body.action,j,body);
   if(j.tok){const had=ST.get("lj_tok");ST.set("lj_tok",j.tok);if(!EMBED)setTimeout(mstSync,60);if(!had)setTimeout(()=>{try{pullParts();pullHM();HP=null;pullHist()}catch(e){}},400)}return j}
 function apiAuth(b){const o=Object.assign({},b),t=ST.get("lj_tok");if(t&&!o.tok)o.tok=t;if(!("key" in o)&&SOKEY)o.key=SOKEY;return o}
 let APE=0;function apiErr(m,sent){if(!/sesi habis/i.test(m||""))return;if(sent&&sent===ST.get("lj_tok"))ST.set("lj_tok",null);if(Date.now()-APE>60000){APE=Date.now();setTimeout(()=>{if(!ST.get("lj_tok"))toast("🔒 Sesi habis · keluar lalu login ulang")},4000)}}
@@ -2962,7 +2974,7 @@ const FSR_CSS=`.fsp{position:relative;width:794px;height:1123px;background:#fff;
 .fsp .fb.l{justify-content:flex-start;text-align:left}.fsp .fb input,.fsp .fb textarea{width:100%;height:100%;border:0;margin:0;padding:0 3px;background:rgba(47,94,168,.10);color:#111;font:inherit;text-align:inherit;border-radius:2px;resize:none;outline-offset:-1px}
 .fsp .fb{white-space:nowrap}.fsp .fb[contenteditable]{outline:none;cursor:text}.fsp .fb[contenteditable]:focus{box-shadow:inset 0 0 0 1.5px #2f5ea8;background:rgba(255,255,255,.6)}.fsp .fadd:empty::before{content:"+ part";color:#8a94a6;font-weight:600}.fsp .fadd:focus::before{content:""}.fsp .ck{position:absolute;color:#111;font:900 17px/1 Arial;text-align:center}
 .fsp .sgi{position:absolute;display:flex;align-items:center;gap:10px;padding:0 8px}.fsp .sgi img{max-height:44px;max-width:250px;object-fit:contain}.fsp .sgi span{color:#111;font:700 13px Arial}`;
-function fsrKey(){return [norm(v("snunit")),v("date"),norm(radio("tjob")||v("tjobx"))].join("|")}
+function fsrKey(){return FSRSRC?"R|"+FSRSRC.uid:[norm(v("snunit")),v("date"),norm(radio("tjob")||v("tjobx"))].join("|")}
 function fsrNext(h){if(!h)return "";return "PS"+(h===50?250:h+250)+"H"}
 function fsrParts(){const d=pxDef();if(!d)return [];const up=x=>String(x||"").toUpperCase().replace(/\s+/g,""),R=[];
   d.parts.forEach((x,i)=>{const st=PXS.s[i];if(st==="x")return;if(st==="i"){const ip=PXS.ip[i]||{},pn=up(ip.pn);if(pn)R.push({pn,nm:ip.nm||PNAME(pn)||"",q:"1"});return}R.push({pn:x,nm:PNAME(x)||"",q:"1"})});
@@ -2973,8 +2985,19 @@ function fsrItems(){const h=psHours(radio("tjob")||v("tjobx")),d=h?pxDef():null;
 function fsrNew(){const tj=(radio("tjob")||v("tjobx")).toUpperCase(),h=psHours(tj),st=radio("status")||"";const dt=v("date");
   return {so:v("so"),eng:mechOut(),date:dt?dt.replace(/-/g,"."):"",model:v("tunit").toUpperCase(),sn:v("snunit").toUpperCase(),hm:v("hm")?v("hm")+" H":"",war:"",cust:v("cust").toUpperCase(),tel:v("hp"),addr:v("lok").toUpperCase(),
     now:h?"PS"+h+"H":tj,nxt:fsrNext(h),items:fsrItems(),res:/finish|selesai|done/i.test(st)?"DONE":st.toUpperCase(),parts:fsrParts(),hrs:[{c:"",d:"",q:"",p:"",ds:"",a:""},{c:"",d:"",q:"",p:"",ds:"",a:""}],tot:"",tax:"",pay:"",rv:0,sig:"",sgn:v("pic").toUpperCase(),sgd:""}}
+function fsrFromRec(x){const f=x.f||{},h=psHours(x.job||""),sn=norm(x.sn||""),cu=String(x.cust||"").toUpperCase();
+  const P=picFor(cu),L=(ST.get("lj_sn")||{})[sn]||{},C=(ST.get("lj_cust")||{})[norm(cu)]||{};
+  const eng=mechList(f.mech||"").map(m=>m.full?m.full.split(" ")[0]:m.raw.toUpperCase()).join(", ");
+  let parts=[],items="";const u=PU()[x.uid],d=h?partsFor(x.type||"",h,false,sn):null;
+  if(u&&u.parts&&u.parts.length){const o=u.oils||{};parts=u.parts.map(pn=>({pn,nm:PNAME(pn)||"",q:"1"}));[["ENGINE OIL","eo"],["GEAR OIL","go"],["HYDRAULIC OIL","ho"]].forEach(([n,k])=>{if(+o[k])parts.push({pn:"OIL",nm:n,q:o[k]+" L"})})}
+  else if(d){parts=d.parts.map(pn=>({pn,nm:PNAME(pn)||"",q:"1"}));[["ENGINE OIL","eo"],["GEAR OIL","go"],["HYDRAULIC OIL","ho"]].forEach(([n,k])=>{if(d[k])parts.push({pn:"OIL",nm:n,q:d[k]+" L"})})}
+  if(d){const a=[];if(d.eo)a.push("ENGINE");if(d.ho||h>=1000)a.push("HYDRAULIC");if(d.go)a.push("GEAR");items=a.join(", ")}else items=String(f.djob||f.djobx||x.job||"").toUpperCase();
+  const st=String(f.status||"");
+  return {so:f.so||"",eng,date:String(x.date||"").replace(/-/g,"."),model:String(x.type||"").toUpperCase(),sn,hm:f.hm?f.hm+" H":"",war:"",cust:cu,tel:f.hp||(P&&P.hp)||L.hp||C.hp||"",addr:String(f.lok||L.lok||"").toUpperCase(),
+    now:h?"PS"+h+"H":String(x.job||"").toUpperCase(),nxt:fsrNext(h),items,res:!st||/finish|selesai|done/i.test(st)?"DONE":st.toUpperCase(),parts,hrs:[{c:"",d:"",q:"",p:"",ds:"",a:""},{c:"",d:"",q:"",p:"",ds:"",a:""}],tot:"",tax:"",pay:"",rv:0,sig:"",sgn:String(f.pic||(P&&P.n)||L.pic||C.pic||"").toUpperCase(),sgd:""}}
+let FSRSRC=null;
 let FSR=null;
-function fsrLoad(){const all=ST.get("lj_fsr")||{},k=fsrKey(),o=all[k];const n=fsrNew();FSR=o?Object.assign(n,o,{parts:o.parts&&o.parts.length?o.parts:n.parts}):n;FSR._k=k}
+function fsrLoad(){const all=ST.get("lj_fsr")||{},k=fsrKey(),o=all[k];const n=FSRSRC?fsrFromRec(FSRSRC):fsrNew();FSR=o?Object.assign(n,o,{parts:o.parts&&o.parts.length?o.parts:n.parts}):n;FSR._k=k}
 function fsrStore(){if(!FSR)return;const all=ST.get("lj_fsr")||{},ks=Object.keys(all);if(ks.length>40)delete all[ks[0]];const o=Object.assign({},FSR);delete o._k;all[FSR._k]=o;try{ST.set("lj_fsr",all)}catch(e){}}
 function fsrPaper(ed){const F=FSR,K=794/595.3,bx=(x0,y0,x1,y1)=>`left:${(x0*K).toFixed(1)}px;top:${(y0*K).toFixed(1)}px;width:${((x1-x0)*K).toFixed(1)}px;height:${((y1-y0)*K).toFixed(1)}px`;
   const FT=(t,w,hh,b)=>{t=String(t||"");const n=Math.max(1,t.length),W=w*K-8,H=hh*K-2,s1=Math.min(b,W/(n*0.66),H/1.25);if(s1>=Math.min(b,10.5))return [s1,0];
@@ -2999,10 +3022,10 @@ function fsrPaper(ed){const F=FSR,K=794/595.3,bx=(x0,y0,x1,y1)=>`left:${(x0*K).t
   return `<div class="fpage"><div class="fsp" style="transform:translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${S.toFixed(4)});transform-origin:0 0"><img class="fbg" src="${FSR_BG}" alt="">${h}</div></div>`}
 function fsrDraw(){const P=$("fsrPaper");if(!P)return;P.innerHTML=fsrPaper(true);const W=Math.min(794,P.parentNode.clientWidth||360);P.style.zoom=(W/794).toFixed(3);
   document.querySelectorAll("#fsrRv button").forEach(b=>b.classList.toggle("on",+b.dataset.rv===FSR.rv));$("fsrSgn").value=FSR.sgn||"";$("fsrSgSt").textContent=FSR.sig?"✓ Sudah ditandatangani":"Belum ada tanda tangan";fsrSigList()}
-function fsrOpen(){if(!$("fsrCss")){const st=document.createElement("style");st.id="fsrCss";st.textContent=FSR_CSS;document.head.appendChild(st)}if(!v("snunit")||!(radio("tjob")||v("tjobx")))return toast("Isi dulu SN Unit dan Type Job di formulir");fsrLoad();
+function fsrOpen(src){FSRSRC=src&&src.uid?src:null;if(!$("fsrCss")){const st=document.createElement("style");st.id="fsrCss";st.textContent=FSR_CSS;document.head.appendChild(st)}if(!FSRSRC&&(!v("snunit")||!(radio("tjob")||v("tjobx"))))return toast("Isi dulu SN Unit dan Type Job di formulir");fsrLoad();
   let o=$("fsrV");if(!o){o=document.createElement("div");o.id="fsrV";o.className="fsrv notr";
     o.innerHTML=`<div class="fsrtop"><button type="button" id="fsrX">← Kembali</button><b>FSR · Maintenance Service Order</b></div>
-    <div class="fsrbody"><p class="fsrh">Data terisi otomatis dari formulir. Tap tulisan di FSR untuk mengubahnya (zoom layar bila perlu).</p>
+    <div class="fsrbody"><p class="fsrsrc" id="fsrSrc"></p><p class="fsrh">Data terisi otomatis dari formulir. Tap tulisan di FSR untuk mengubahnya (zoom layar bila perlu).</p>
      <div class="fsrwrap"><div id="fsrPaper"></div></div>
      <div class="fsrsec"><div class="fsrt">⭐ Penilaian customer</div><div id="fsrRv" class="fsrrv">${[[5,"Sangat puas"],[4,"Puas"],[3,"Biasa"],[2,"Tidak puas"],[1,"Sangat tidak puas"]].map(([n,t])=>`<button type="button" data-rv="${n}"><b>${n}</b>${t}</button>`).join("")}</div></div>
      <div class="fsrsec"><div class="fsrt">✍ Tanda tangan customer <span id="fsrSgSt" class="hn"></span></div><div class="fsrpadw"><canvas id="fsrPad"></canvas><span class="fsrpl">Tanda tangan di sini</span></div>
@@ -3023,11 +3046,11 @@ function fsrOpen(){if(!$("fsrCss")){const st=document.createElement("style");st.
       if(id==="fsrClr"){fsrPadClear();FSR.sig="";FSR.sgd="";fsrStore();fsrDraw();return}
       if(id==="fsrOk"){if(!FSRPAD.ink)return toast("Tanda tangan dulu di kotak putih");FSR.sig=fsrPadData();FSR.sgn=$("fsrSgn").value.trim().toUpperCase();
         if($("fsrSave").checked){if(!FSR.sgn)return toast("Isi nama customer dulu untuk menyimpan TTD");const L=fsrSigs().filter(x=>!(norm(x.name)===norm(FSR.sgn)&&norm(x.cust)===norm(FSR.cust)));L.unshift({id:"s"+Date.now(),name:FSR.sgn,cust:FSR.cust,sig:FSR.sig,d:today()});try{ST.set("lj_fsrsig",L.slice(0,30))}catch(er){toast("Memori HP penuh, TTD tidak tersimpan")}$("fsrSave").checked=false}if(!FSR.sgd){const d=new Date();FSR.sgd=d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0")}fsrStore();fsrDraw();toast("✓ Tanda tangan dipasang di FSR");return}
-      if(id==="fsrRst"){if(!await ask("Isi ulang FSR dari formulir? Isian manual & TTD di FSR ini akan hilang."))return;const all=ST.get("lj_fsr")||{};delete all[FSR._k];ST.set("lj_fsr",all);fsrLoad();fsrPadClear();fsrDraw();return}
-      if(id==="fsrImg"||id==="fsrShare"){if(!FSR.sig&&!await ask("FSR belum ditandatangani customer. Tetap lanjut?"))return;t.disabled=true;try{const b=await fsrPng();const fn=`FSR_${(v("unit")||FSR.sn).replace(/\W+/g,"")}_${(FSR.date||"").replace(/\./g,"")}.png`;
+      if(id==="fsrRst"){if(!await ask("Isi ulang FSR dari "+(FSRSRC?"laporan":"formulir")+"? Isian manual & TTD di FSR ini akan hilang."))return;const all=ST.get("lj_fsr")||{};delete all[FSR._k];ST.set("lj_fsr",all);fsrLoad();fsrPadClear();fsrDraw();return}
+      if(id==="fsrImg"||id==="fsrShare"){if(!FSR.sig&&!await ask("FSR belum ditandatangani customer. Tetap lanjut?"))return;t.disabled=true;try{const b=await fsrPng();const fn=`FSR_${((FSRSRC?FSRSRC.unit:v("unit"))||FSR.sn).replace(/\W+/g,"")}_${(FSR.date||"").replace(/\./g,"")}.png`;
         if(id==="fsrShare"){const f=new File([b],fn,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"FSR "+FSR.sn})}catch(er){}}else{dlBlob(b,fn);toast("Gambar diunduh · kirim lewat WA dari galeri")}}else{dlBlob(b,fn);toast("🖼 Gambar FSR diunduh: "+fn)}}catch(er){toast("Gagal membuat gambar: "+er.message)}t.disabled=false;return}
       if(id==="fsrPdf"){const w=window.open("","_blank");if(!w)return toast("Popup diblokir. Izinkan popup lalu coba lagi.");w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>FSR ${esc(FSR.sn)}</title><style>${FSR_CSS}\nbody{margin:0;background:#fff}@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0}.fpage{width:793px;height:1121px;margin:0 auto;page-break-after:avoid;break-after:avoid}</style></head><body>${fsrPaper(false)}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close()}});}
-  o.hidden=false;document.body.classList.add("fsron");fsrPadClear();fsrDraw();o.scrollTop=0}
+  o.hidden=false;document.body.classList.add("fsron");$("fsrSrc").innerHTML=FSRSRC?`📋 Dari laporan terkirim: <b>${esc(FSRSRC.unit||FSRSRC.sn)}</b> · ${esc(FSRSRC.job)} · ${fdate(FSRSRC.date)}`:"📝 Dari formulir yang sedang diisi";o.querySelector(".fsrh").textContent=FSRSRC?"Data terisi otomatis dari laporan yang sudah terkirim. Tap tulisan di FSR untuk mengubahnya (mis. alamat).":"Data terisi otomatis dari formulir. Tap tulisan di FSR untuk mengubahnya (zoom layar bila perlu).";$("fsrRst").textContent=FSRSRC?"↺ Isi ulang dari laporan":"↺ Isi ulang dari formulir";fsrPadClear();fsrDraw();o.scrollTop=0}
 function dlBlob(b,fn){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 const FSRPAD={ink:false};
 const fsrSigs=()=>{const L=ST.get("lj_fsrsig");return Array.isArray(L)?L:[]};
@@ -3050,7 +3073,7 @@ function fsrPng(){return new Promise((res,rej)=>{const H=document.createElement(
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${xml}</foreignObject></svg>`;
   const im=new Image();im.onload=()=>{try{const s=2,c=document.createElement("canvas");c.width=w*s;c.height=h*s;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.scale(s,s);x.drawImage(im,0,0);c.toBlob(b=>b?res(b):rej(new Error("canvas")),"image/png")}catch(e){rej(e)}};im.onerror=()=>rej(new Error("render"));
   im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})}
-$("fsrBtn").onclick=fsrOpen;
+$("fsrBtn").onclick=()=>fsrOpen();
 
 $("rdate").value=today();$("rdate2").value=today();load();mechCheck(false);render();updCount();showView();entryShow();syncBadge();flush().then(pullHist);
 </script>
