@@ -213,8 +213,8 @@ html,body{overscroll-behavior-y:contain}#tjHint.tjbad{display:block;margin-top:6
  <div class="f s3"><label for="mech">Nama mekanik <i class="rq">*</i> · bisa lebih dari satu, pisahkan dengan koma</label><input id="mech" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Contoh: Rendi, Ananda (nama pertama = kunci)"><span class="hn" id="mechHint">Isi nama mekanik terdaftar agar data unit, customer, PIC, dan detail job terisi otomatis.</span></div>
 </div></section>
 <section><h2><b>1</b>Unit &amp; SO</h2><div class="g">
- <div class="f s3"><label for="snunit">SN Unit <i class="rq">*</i></label><input id="snunit" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" placeholder="Contoh: SYS11033ET2C52651"><span class="hn" id="unitHint">Data unit, customer, dan PIC akan terisi otomatis.</span></div>
- <div class="f auto-able"><label for="unit">No Unit <i class="rq">*</i></label><input id="unit" autocomplete="off"></div>
+ <div class="f s3" id="snF"><label for="snunit">SN Unit <i class="rq">*</i></label><input id="snunit" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" placeholder="Contoh: SYS11033ET2C52651"><span class="hn" id="unitHint">Data unit, customer, dan PIC akan terisi otomatis.</span></div>
+ <div class="f auto-able" id="unitF"><label for="unit">No Unit <i class="rq">*</i></label><input id="unit" autocomplete="off"></div>
  <div class="f"><label for="date">Date <i class="rq">*</i></label><input id="date" type="date"></div>
  <div class="f"><label for="so">No SO</label><input id="so" inputmode="numeric" placeholder="Contoh: 5226101852"></div>
  <div class="f auto-m"><label for="soname">Nama di No SO</label><input id="soname" placeholder="Terisi dari nama mekanik"></div>
@@ -480,7 +480,7 @@ function simInstall(S){simUninstall();
 (function(){let S=null;try{S=JSON.parse(sessionStorage.getItem("lj_sim")||"null")}catch(e){}if(S)simInstall(S)})();
 </script>
 <script>
-const APP_VER=2026121440; // naikkan setiap rilis versi baru
+const APP_VER=2026122641; // naikkan setiap rilis versi baru
 (function verGuard(){let st=0;try{st=+localStorage.getItem("lj_ver")||0}catch(e){}
   if(st>APP_VER){document.addEventListener("DOMContentLoaded",()=>{});setTimeout(()=>{const d=document.createElement("div");d.id="oldver";
     const web=/^https?:/.test(location.protocol);d.innerHTML=web?'<div><b>Versi lama masih tersimpan di HP</b><p>Tap tombol di bawah untuk memuat versi terbaru dari internet.</p><button type="button" id="oldGo" style="margin-top:10px;padding:12px 18px;font-weight:800;font-size:16px;border-radius:10px;border:0;background:#ffd25a;color:#3a2600">⟳ Muat versi terbaru</button><p style="font-size:13px;margin-top:12px">Kalau masih muncul, tutup aplikasi sepenuhnya lalu buka lagi.</p></div>':'<div><b>Versi formulir ini sudah lama</b><p>HP ini sudah pernah membuka versi yang lebih baru. Hapus file ini dan gunakan file <b>Laporan_Job_Service_KKS.html</b> terbaru.</p></div>';document.body.appendChild(d);
@@ -2809,7 +2809,7 @@ $("hmTpl").onclick=()=>{const H=HMU(),rows=[["SN Unit","No Unit","Perusahaan","T
   dl(simpleXlsx("UPDATE HM",rows,[22,16,10,12,18,10,10,12,10,14]),"UPDATE-HM-SITE-KKS-"+today()+".xlsx")};
 let HMP=[];
 $("hmFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let rows;try{rows=await readSheet(f)}catch(err){return toast("File tidak bisa dibaca: "+err.message)}
-  if(!rows.length)return toast("File kosong");const h=rows[0].map(x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,"")),ix=re=>h.findIndex(x=>re.test(x));
+  if(!rows.length)return toast("File kosong");{const hi=rows.slice(0,15).findIndex(r=>(r||[]).some(x=>/^(SNUNIT|SERIAL|MACHINENUMBER|MACHINENO|LOGINID|SN)/.test(String(x??"").toUpperCase().replace(/[^A-Z0-9]/g,""))));if(hi>0)rows=rows.slice(hi)}const h=rows[0].map(x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,"")),ix=re=>h.findIndex(x=>re.test(x));
   const cSN=(()=>{const a=ix(/^SNUNIT$|^SNUNIT|^SERIAL|^MACHINENUMBER|^MACHINENO/);return a>=0?a:ix(/^SN|^LOGINID/)})(),cHM=(()=>{const a=ix(/^HMBARU|^HMNEW|^HMUPDATE$|^TOTALWORKHOURS|^TOTALWORKINGHOURS/);if(a>=0)return a;const b2=ix(/^HM$/);if(b2>=0)return b2;return ix(/^HM(?!SERVICE|UPDATETERAKHIR)/)})(),cD=(()=>{const a=ix(/^TANGGAL(DDMM|$)|^TANGGALDD|^DATE$|^UPDATETIME$/);return a>=0?a:ix(/^TANGGAL|^EFFECTIVEPOSITIONINGTIME/)})();
   if(cSN<0)return toast("Kolom SN Unit tidak ditemukan");if(cHM<0)return toast("Kolom HM tidak ditemukan");
   const H=HMU(),ok=[],bad=[],seen=new Map(),td=today();
