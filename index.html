@@ -490,7 +490,7 @@ function simInstall(S){simUninstall();
 (function(){let S=null;try{S=JSON.parse(sessionStorage.getItem("lj_sim")||"null")}catch(e){}if(S)simInstall(S)})();
 </script>
 <script>
-const APP_VER=2026123047; // naikkan setiap rilis versi baru
+const APP_VER=2026123048; // naikkan setiap rilis versi baru
 (function verGuard(){let st=0;try{st=+localStorage.getItem("lj_ver")||0}catch(e){}
   if(st>APP_VER){document.addEventListener("DOMContentLoaded",()=>{});setTimeout(()=>{const d=document.createElement("div");d.id="oldver";
     const web=/^https?:/.test(location.protocol);d.innerHTML=web?'<div><b>Versi lama masih tersimpan di HP</b><p>Tap tombol di bawah untuk memuat versi terbaru dari internet.</p><button type="button" id="oldGo" style="margin-top:10px;padding:12px 18px;font-weight:800;font-size:16px;border-radius:10px;border:0;background:#ffd25a;color:#3a2600">⟳ Muat versi terbaru</button><p style="font-size:13px;margin-top:12px">Kalau masih muncul, tutup aplikasi sepenuhnya lalu buka lagi.</p></div>':'<div><b>Versi formulir ini sudah lama</b><p>HP ini sudah pernah membuka versi yang lebih baru. Hapus file ini dan gunakan file <b>Laporan_Job_Service_KKS.html</b> terbaru.</p></div>';document.body.appendChild(d);
@@ -3969,5 +3969,45 @@ document.addEventListener("click",async e=>{
     if(!await ask(soDelMsg(id)+(keep.length?`\n\nYang tetap ada: ${keep.map(x=>fdd(x.date)+" "+U(x.job)).join(", ")}`:"")))return;
     window._soAskOk=1;btn.click();setTimeout(ckRun,1500);return}
   const w=e.target.closest("[data-ckwa]");if(w){const[k,gi]=w.dataset.ckwa.split("|"),g=CK&&CK.G[k]&&CK.G[k][+gi];if(!g)return;go("https://wa.me/?text="+encodeURIComponent(waText(k,g)))}});
+})();</script>
+<style>
+#cfReq{margin-top:4px}.cfh{font-weight:800;font-size:15px;color:#0f2a4f;margin:4px 0 4px}
+.cfr{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;padding:10px 0;border-top:1px solid #e3e8ef}
+.cfr .n{font-weight:800;font-size:14.5px;color:#0f2a4f}.cfr .n small{display:block;font-weight:600;font-size:12.5px;color:#374151;margin-top:2px}
+.cfr select{padding:7px 6px;border-radius:9px;border:1.5px solid #9aa6b5;font:inherit;font-weight:700;color:#0f2a4f;background:#fff}
+.cfb{grid-column:1/-1;display:flex;gap:8px}.cfb button{flex:1;padding:10px;border-radius:10px;font-weight:800;font-size:14px;border:0;background:#1f8a3c;color:#fff}
+.cfb button.o{flex:none;background:#fff;color:#0f2a4f;border:1.5px solid #9aa6b5}
+.cfs{font-size:12.5px;font-weight:700;color:#0b5a23}
+</style>
+<script>(function(){
+const $$=id=>document.getElementById(id);
+const ttl=s=>String(s||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+const MID=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const MEN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const LANG={id:"Indonesia",en:"English",zh:"中文"};
+function sender(){try{if(OWNP())return "Taufiq Maulana Ishaq";const w=whoAmI(),m=typeof matchMech==="function"&&matchMech(w);return ttl(m||w)}catch(e){return "SANY Site KKS"}}
+function cos(){const M=new Map();UNITS.forEach(u=>{const full=String(u[5]||"").toUpperCase().replace(/\s+/g," ").trim(),c=shortCust(full);if(!c||!full)return;const p=M.get(c)||{c,full,n:0};p.n++;M.set(c,p)});return [...M.values()].sort((a,b)=>b.n-a.n)}
+const lgKey=c=>"cf_lang_"+c,sentKey=c=>"cf_sent_"+c;
+function lgOf(c,pic){let l="";try{l=localStorage.getItem(lgKey(c))||""}catch(e){}if(l)return l;return /[\u4e00-\u9fff]/.test(pic&&pic.n||"")?"zh":"id"}
+function msg(lang,full){const d=new Date(),h=d.getHours(),m=d.getMonth(),y=d.getFullYear(),me=sender();
+  if(lang==="en"){const g=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+    return `${g}, Sir/Madam of *${full}*,\n\nWe hope this message finds you and your team well.\n\nThank you for your continued trust in *SANY Perkasa Site KKS* to support your units. To keep improving our service to match your needs, we would truly value your feedback on our mechanics' support during *${MEN[m]} ${y}*:\n\n1. Are you satisfied with our mechanics' support? (Yes / No)\n2. Is there anything we should improve, or any suggestion you would like to share?\n3. May we kindly have your name for our records?\n\nEvery piece of feedback matters to us, and we will follow it up seriously.\n\nThank you for your time and kind attention 🙏\n\nBest regards,\n${me}\nSANY Perkasa – Site KKS`}
+  if(lang==="zh")return `尊敬的 *${full}* 领导，您好！\n\n祝您和团队身体健康、工作顺利。\n\n感谢您一直以来对 *三一 SANY Perkasa Site KKS* 的信任与支持。为了让我们的服务更加贴合您的需求，我们诚挚地希望听取您对 *${y}年${m+1}月* 技师服务的评价：\n\n1. 您对我们的技师服务是否满意？（满意 / 不满意）\n2. 是否有需要我们改进的地方，或您希望提出的建议？\n3. 请问您怎么称呼，以便我们记录？\n\n您的每一条意见对我们都非常重要，我们会认真跟进落实。\n\n感谢您抽出宝贵时间！🙏\n\n此致\n敬礼\n${me}\n三一 SANY Perkasa – Site KKS`;
+  const g=h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";
+  return `${g} Bapak/Ibu Pemimpin *${full}*,\n\nSemoga Bapak/Ibu dan seluruh tim dalam keadaan sehat dan lancar dalam bekerja.\n\nTerima kasih atas kepercayaan yang terus diberikan kepada *SANY Perkasa Site KKS* untuk mendampingi unit-unit Bapak/Ibu. Agar pelayanan kami semakin sesuai dengan kebutuhan Bapak/Ibu, kami ingin mendengar penilaian atas support mekanik kami selama bulan *${MID[m]} ${y}*:\n\n1. Apakah Bapak/Ibu merasa puas dengan support mekanik kami? (Ya / Tidak)\n2. Adakah hal yang perlu kami perbaiki, atau saran yang ingin Bapak/Ibu sampaikan?\n3. Dengan Bapak/Ibu siapa kami berbicara, untuk catatan kami?\n\nSetiap masukan sangat berarti bagi kami dan akan kami tindak lanjuti dengan sungguh-sungguh.\n\nTerima kasih atas waktu dan perhatiannya 🙏\n\nHormat kami,\n${me}\nSANY Perkasa – Site KKS`}
+function render(){const sec=document.querySelector('#soMain section[data-mrp="fb"] .g');if(!sec)return;let el=$$("cfReq");
+  if(!el){sec.insertAdjacentHTML("afterbegin",'<div class="f s3" id="cfReq"></div>');el=$$("cfReq")}
+  const ym=new Date().toISOString().slice(0,7);
+  el.innerHTML=`<div class="cfh">📲 Minta feedback ke customer</div><span class="hn">Tekan tombol hijau: WhatsApp langsung terbuka ke PIC perusahaan dengan pesan yang sudah terisi (nama perusahaan, bulan ini, nama pengirim). Bahasa bisa dipilih per perusahaan.</span>`+
+   cos().map(p=>{const pic=typeof picFor==="function"&&picFor(p.full),lg=lgOf(p.c,pic);let sent="";try{sent=localStorage.getItem(sentKey(p.c))||""}catch(e){}
+    return `<div class="cfr"><div class="n">${esc(p.full)}<small>${p.n} unit · PIC: ${pic&&pic.n?esc(pic.n)+(pic.hp?" · "+esc(pic.hp):""):"belum ada"}${sent&&sent.slice(0,7)===ym?` · <span class="cfs">✓ dikirim ${sent.split("-").reverse().join("/")}</span>`:""}</small></div>
+     <select data-cflg="${esc(p.c)}">${Object.entries(LANG).map(([k,t])=>`<option value="${k}"${k===lg?" selected":""}>${t}</option>`).join("")}</select>
+     <div class="cfb"><button type="button" data-cfgo="${esc(p.c)}">📲 Kirim ke ${pic&&pic.n?esc(String(pic.n).split(" ")[0]):"PIC"}</button><button type="button" class="o" data-cfpick="${esc(p.c)}">Kontak lain</button></div></div>`}).join("")}
+function open(c,pick){const p=cos().find(x=>x.c===c);if(!p)return;const pic=typeof picFor==="function"&&picFor(p.full),lg=lgOf(c,pic),t=msg(lg,p.full);
+  const num=!pick&&pic&&pic.hp?hp62(pic.hp):"";go("https://wa.me/"+num+"?text="+encodeURIComponent(t));
+  try{localStorage.setItem(sentKey(c),today())}catch(e){}setTimeout(render,300)}
+document.addEventListener("change",e=>{const s=e.target.closest("[data-cflg]");if(s){try{localStorage.setItem(lgKey(s.dataset.cflg),s.value)}catch(x){}}});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-cfgo]");if(g)return open(g.dataset.cfgo,false);const k=e.target.closest("[data-cfpick]");if(k)open(k.dataset.cfpick,true)});
+window.cfMsg=msg;setInterval(()=>{const s=document.querySelector('#soMain section[data-mrp="fb"]');if(s&&!$$("cfReq"))render()},1500);
 })();</script>
 </body></html>
