@@ -220,13 +220,13 @@ html,body{overscroll-behavior-y:contain}#tjHint.tjbad{display:block;margin-top:6
 </div></section>
 <section><h2><b>1</b>Unit &amp; SO</h2><div class="g">
  <div class="f s3" id="snF"><label for="snunit">SN Unit <i class="rq">*</i></label><input id="snunit" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" placeholder="Contoh: SYS11033ET2C52651"><span class="hn" id="unitHint">Data unit, customer, dan PIC akan terisi otomatis.</span></div>
- <div class="f auto-able" id="unitF"><label for="unit">No Unit <i class="rq">*</i></label><input id="unit" autocomplete="off"></div>
  <div class="f"><label for="date">Date <i class="rq">*</i></label><input id="date" type="date"></div>
- <div class="f"><label for="so">No SO</label><input id="so" inputmode="numeric" placeholder="Contoh: 5226101852"></div>
+ <div class="f auto-able" id="unitF"><label for="unit">No Unit <i class="rq">*</i></label><input id="unit" autocomplete="off"></div>
+ <div class="f"><label for="so">No SO <i class="rq">*</i></label><input id="so" inputmode="numeric" placeholder="Contoh: 5226101852"></div>
  <div class="f auto-m"><label for="soname">Nama di No SO</label><input id="soname" placeholder="Terisi dari nama mekanik"></div>
  <div class="f"><label for="borrow">No Borrowing</label><input id="borrow" autocomplete="off" autocapitalize="characters" placeholder="Nomor borrowing part (jika ada)"></div>
  <div class="f auto-able"><label for="tunit">Type Unit</label><input id="tunit"></div>
- <div class="f auto-able"><label for="hm">HM</label><div class="row"><input id="hm" inputmode="decimal" placeholder="130"><span class="u">Hours</span></div></div>
+ <div class="f auto-able"><label for="hm">HM <i class="rq">*</i></label><div class="row"><input id="hm" inputmode="decimal" placeholder="130"><span class="u">Hours</span></div></div>
  <div class="f auto-able"><label for="sneng">SN Engine</label><input id="sneng"></div>
  <div class="f auto-able"><label for="snchs">SN Chasis</label><input id="snchs"></div>
 </div></section>
@@ -244,6 +244,9 @@ html,body{overscroll-behavior-y:contain}#tjHint.tjbad{display:block;margin-top:6
 <section><h2><b>3</b>Pekerjaan</h2><div class="g">
  <div class="f"><label>Warranty</label><div class="ch" id="warranty"></div></div>
  <div class="f s3"><label>Type Job <i class="rq">*</i></label><div class="ch" id="tjob"></div><input id="tjobx" placeholder="Atau tulis sendiri, misal PS3000H atau ENGINE LOW POWER" style="margin-top:6px"><span class="hn" id="tjHint"></span></div>
+ <div class="f" id="compF"><label for="comp">Component <i class="rq">*</i></label><input id="comp" list="compL" autocomplete="off" autocapitalize="characters" placeholder="Ketik lalu pilih, mis. ENGINE"><span class="hn" id="compHint"></span></div>
+ <div class="f" id="solF"><label for="sol">Solution <i class="rq">*</i></label><div class="ch" id="solC"><label class="chip"><input type="radio" name="solr" value="REPLACEMENT"><span>REPLACEMENT</span></label><label class="chip"><input type="radio" name="solr" value="REPAIR"><span>REPAIR</span></label><label class="chip"><input type="radio" name="solr" value="OVERHAUL"><span>OVERHAUL</span></label><label class="chip"><input type="radio" name="solr" value="MAINTENANCE"><span>MAINTENANCE</span></label></div><input id="sol" type="hidden"></div>
+<datalist id="compL"><option value="HANDOVER"><option value="SERVICE"><option value="AFTER COOLER"><option value="AIR CLEANER"><option value="CAM SHAFT"><option value="COMPRESSOR"><option value="CRANK SHAFT"><option value="CYLINDER HEAD"><option value="ENGINE"><option value="ENGINE BLOCK"><option value="FIP"><option value="FLY WHEEL"><option value="FUEL FILTER PUMP"><option value="FUEL TANK"><option value="INJECTOR"><option value="MUFLER"><option value="PISTON"><option value="PRIMING PUMP"><option value="PUSH ROD"><option value="RADIATOR"><option value="SUPPLY PUMP"><option value="TIMING GEAR"><option value="TRANSMISSION"><option value="TURBO CHARGER"><option value="V-BELT"><option value="WATER PUMP"><option value="GSA"><option value="INSPECTION"><option value="PDI"><option value="GPS"><option value="ACCUMULATOR"><option value="ACTUATOR TRAVEL SPEED"><option value="ARM CYLINDER"><option value="BOOM CYLINDER"><option value="BUCKET CYLINDER"><option value="CONTROL VALVE"><option value="CYLINDER ATTACHMENT"><option value="GRIPPER"><option value="HIDRAULIC COOLER"><option value="HOSE TRAVEL"><option value="HYDRAULIC"><option value="HYDRAULIC BREAKER"><option value="HYDRAULIC PUMP"><option value="HYDRAULIC RADIATOR"><option value="HYDRAULIC TANK"><option value="LOW POWER HYDRAULIC"><option value="MAIN PUMP"><option value="OIL COOLER"><option value="PPC"><option value="SOLENOID GROUP"><option value="SWING MOTOR"><option value="SWING REDUCER"><option value="SWIVEL JOINT"><option value="TRAVEL MOTOR"><option value="TRAVEL REDUCER"><option value="FLUSHING HYDRAULIC SYSTEM"><option value="ALTERNATOR"><option value="BATTERY"><option value="CONTROLLER UNIT"><option value="ECU UNIT"><option value="ELECTRIC"><option value="ELECTRIC CONTROLLER"><option value="ENGINE STOP SELENOID"><option value="FUSE BOX"><option value="GENERATOR"><option value="MONITOR PANEL"><option value="MOTOR ELECTRIC"><option value="MOTOR GAS"><option value="MOTOR STARTER"><option value="PRESSURE SENSOR"><option value="ROTARY LAMP"><option value="SENSOR TEMPERATURE"><option value="SPEED SENSOR"><option value="STARTING SWITCH"><option value="STEP MOTOR"><option value="SWITCH GEAR SHIFT"><option value="THROTTLE SWITCH"><option value="WIRING GROUNDING"><option value="ENGINE CONTROL MODUL"><option value="AC"><option value="WIRING HARNESS"><option value="ACCELERATION PEDAL"><option value="ARM"><option value="BLADE"><option value="BLOK BUCKET CONTROL"><option value="BOLT SWING"><option value="BOLT UPPERFRAME"><option value="BOOM"><option value="BUCKET"><option value="CABIN"><option value="CHASIS"><option value="SRUKTUR PART"><option value="COUNTERWEIGHT"><option value="GARDAN EXSA WHELL"><option value="LOWER FRAME"><option value="LOWER STRUCTURE"><option value="PROPELLER SHAF"><option value="SPROCKET"><option value="SWING BEARING"><option value="TRACK LINK"><option value="UPPER FRAME"><option value="GRAPPLE"><option value="SEAL BEARING CIRCLE"><option value="COVER DOOR"><option value="IDLER"><option value="START UP"><option value="HOSE BREAKER"><option value="FUEL FILTER"><option value="HANDRAIL"><option value="BLOWER AC"><option value="ECM"><option value="FILTER HYDRAULIC"><option value="DISPLAY"><option value="RADIO"><option value="GLASS"><option value="MOTOR WIPER"><option value="PILOT SENSOR"><option value="NOZZLE"><option value="EVAPORATOR"></datalist><datalist id="solL"><option value="REPLACEMENT"><option value="REPAIR"><option value="OVERHAUL"><option value="MAINTENANCE"></datalist>
  <div class="f s3 auto-dj"><label for="djobx">Detail Job</label><textarea id="djobx" style="min-height:140px" placeholder="Terisi otomatis saat memilih Type Job, bisa diedit"></textarea></div>
 
  <div class="f s2"><label for="call">Call customer Request</label><input id="call"></div>
@@ -303,6 +306,7 @@ html,body{overscroll-behavior-y:contain}#tjHint.tjbad{display:block;margin-top:6
  <div class="f s3 nsfl pnfl"><div class="mini"><button type="button" id="pnOpen">📦 Kebutuhan part</button> <button type="button" id="cwOpen" hidden>🔔 Peringatan <b id="cwN"></b></button></div><div id="cwBox" hidden></div><div id="pnBox" hidden></div></div>
  <div class="f s3" id="nsIntF"><label>Interval service</label><div class="hn" id="nsIntInfo" hidden></div><div class="ch" id="nsInt"><label class="chip"><input type="radio" name="nsInt" value="250"><span>250H</span></label><label class="chip"><input type="radio" name="nsInt" value="500"><span>500H</span></label></div></div>
  <div class="f s2"><label for="nq">Cari unit / SN / PT</label><input id="nq" autocomplete="off" placeholder="Contoh: EX-026, MRI, SYS1103…"></div>
+ <div class="f s3" id="dueF"></div>
  <div class="f s3 nsfl"><label>Filter status</label><div class="nsum" id="nsum"></div></div>
 </div><div id="nlist"></div></section>
 <section id="hmhSec" hidden><h2><b>⏱</b><span id="hmhTtl">Summary HM unit</span></h2><div class="g"><div class="f s3"><div id="hmhBox"></div></div></div></section>
@@ -486,7 +490,7 @@ function simInstall(S){simUninstall();
 (function(){let S=null;try{S=JSON.parse(sessionStorage.getItem("lj_sim")||"null")}catch(e){}if(S)simInstall(S)})();
 </script>
 <script>
-const APP_VER=2026122944; // naikkan setiap rilis versi baru
+const APP_VER=2026123046; // naikkan setiap rilis versi baru
 (function verGuard(){let st=0;try{st=+localStorage.getItem("lj_ver")||0}catch(e){}
   if(st>APP_VER){document.addEventListener("DOMContentLoaded",()=>{});setTimeout(()=>{const d=document.createElement("div");d.id="oldver";
     const web=/^https?:/.test(location.protocol);d.innerHTML=web?'<div><b>Versi lama masih tersimpan di HP</b><p>Tap tombol di bawah untuk memuat versi terbaru dari internet.</p><button type="button" id="oldGo" style="margin-top:10px;padding:12px 18px;font-weight:800;font-size:16px;border-radius:10px;border:0;background:#ffd25a;color:#3a2600">⟳ Muat versi terbaru</button><p style="font-size:13px;margin-top:12px">Kalau masih muncul, tutup aplikasi sepenuhnya lalu buka lagi.</p></div>':'<div><b>Versi formulir ini sudah lama</b><p>HP ini sudah pernah membuka versi yang lebih baru. Hapus file ini dan gunakan file <b>Laporan_Job_Service_KKS.html</b> terbaru.</p></div>';document.body.appendChild(d);
@@ -524,7 +528,7 @@ function psHours(t){const m=String(t).toUpperCase().replace(/\s+/g,"").match(/^(
 function pkgFor(h){if(!h||h%50)return "";if(h===50)return PKG[50];if(h%250)return "";if(h%2000===0)return PKG[2000];if(h%1000===0)return PKG[1000];if(h%500===0)return PKG[500];return PKG[250]}
 function detailFor(t){t=String(t||"").trim().toUpperCase();if(FIXED[t])return FIXED[t];return pkgFor(psHours(t))}
 const GROUPS={warranty:["WARRANTY","NON WARRANTY"],tjob:["PDI","HANDOVER UNIT","START UP","PS50H","PS250H","PS500H","PS750H","PS1000H","PS1250H","PS1500H","PS1750H","PS2000H","REPAIR","TROUBLESHOOTING","REMOVE & INSTALL"],status:["Finish","On Progress","Pending"]};
-const TEXT=["unit","date","so","soname","borrow","tunit","hm","snunit","sneng","snchs","cust","ind","pic","hp","lok","branch","jarak","tjobx","djobx","mech","call","tdep","tarr","tfin","toff","backlog","noted","kendala","pxwhy"];
+const TEXT=["unit","date","so","soname","borrow","tunit","hm","snunit","sneng","snchs","cust","ind","pic","hp","lok","branch","jarak","tjobx","djobx","mech","call","tdep","tarr","tfin","toff","backlog","noted","kendala","pxwhy","comp","sol"];
 const KEEP=["soname","mech","branch","ind","lok"];
 const DEF={soname:"",mech:"",branch:"SANY PERKASA ASERA",ind:"NICKEL",lok:"MATARAPE"};
 const ST={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -777,7 +781,7 @@ function build(){
    ["Customer Name",v("cust").toUpperCase()],["PIC",v("pic").toUpperCase()],["No HP",v("hp")],
    ["Lokasi",v("lok").toUpperCase()],["Branch",v("branch").toUpperCase()],["Jarak",(v("jarak")||"-")+"km"],
    ["Industry",v("ind").toUpperCase()],["Warranty",radio("warranty")],["Type Job",tj.toUpperCase()],
-   ["Detail Job",dj.join(", ").toUpperCase()],["Type Unit",v("tunit").toUpperCase()],["SN Unit",v("snunit").toUpperCase()],
+   ["Detail Job",dj.join(", ").toUpperCase()],["Component",[v("comp"),v("sol")].filter(Boolean).join(" / ").toUpperCase()],["Type Unit",v("tunit").toUpperCase()],["SN Unit",v("snunit").toUpperCase()],
    ["SN Engine",v("sneng").toUpperCase()],["SN Chasis",v("snchs").toUpperCase()],["HM",v("hm")?v("hm")+" Hours":""],
    ["Mechanic",mechOut()],["Call Cust Req",v("call")],
    ["Time Departure",ftime(v("tdep"))],["Time Arrived",ftime(v("tarr"))],["Time Finished",ftime(v("tfin"))],["Arrive office",ftime(v("toff"))],
@@ -817,13 +821,14 @@ function fresh(keep){
 let CHKPS="",CHKN=0;
 document.addEventListener("change",e=>{if(e.target.name==="tjob")hmHint()});document.addEventListener("input",e=>{const t=e.target;if(t.id==="tjobx"||t.id==="hm")hmHint();if((t.tagName==="INPUT"||t.tagName==="TEXTAREA")&&/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/.test(t.value)){const p=t.selectionStart;t.value=t.value.replace(INVIS,"");try{t.setSelectionRange(p-1,p-1)}catch(er){}if(t.id==="snunit")try{autoSN()}catch(er){}}});
 function check(){
-  const need=[["mech","Nama mekanik"],["snunit","SN Unit"],["unit","No Unit"],["date","Date"],["cust","Customer Name"]];let miss=[];
+  const need=[["mech","Nama mekanik"],["snunit","SN Unit"],["date","Date"],["unit","No Unit"],["so","No SO"],["hm","HM"],["cust","Customer Name"],["comp","Component"]];let miss=[];
   document.querySelectorAll(".f.err").forEach(e=>e.classList.remove("err"));
   need.forEach(([k,n])=>{if(!v(k)){miss.push(n);$(k).closest(".f").classList.add("err")}});
   if(!radio("tjob")&&!v("tjobx"))miss.push("Type Job");
   if(!radio("status"))miss.push("Status Job");
   {const c=$("bdChk");if(c&&c.checked&&!$("bdWrap").hidden&&!v("bdWhy").trim()){miss.push("Alasan breakdown");$("bdWhy").closest(".f").classList.add("err")}}
-  if(miss.length){toast("Belum diisi: "+miss.join(", "));return false}
+  if(miss.length){toast("Belum diisi: "+miss.join(", "));try{document.querySelector(".f.err").scrollIntoView({block:"center"})}catch(e){}return false}
+  if(typeof rqCheck==="function"&&!rqCheck())return false;
   {const m=psMis(),k=m?m.p+"|"+m.h:"";if(m){if(CHKPS!==k){CHKPS=k;CHKN=0}CHKN++;hmHint();$("tjHint").scrollIntoView({block:"center"});
     if(CHKN<3){toast(`⚠ Peringatan ${CHKN}/3 · Type Job PS${m.p}H tidak cocok dengan HM ${m.h} (seharusnya sekitar PS${m.n}H). Perbaiki dulu.${CHKN===2?" Tap sekali lagi = tetap kirim, tapi menunggu persetujuan Taufiq.":""}`);return false}
     setTimeout(()=>toast(`⚠ Peringatan 3/3 · Laporan tetap dikirim ke server, tapi menunggu persetujuan Taufiq (PS${m.p}H vs HM ${m.h})`),400)}else{CHKPS="";CHKN=0}}
@@ -861,7 +866,7 @@ function mpRadio(n,val){if(!val)return false;const U=String(val).trim().toUpperC
 function mpFill(o){fresh(ST.get("lj_keep"));
   if(o.mech)$("mech").value=o.mech;mechCheck(false);
   if(o.snunit){$("snunit").value=o.snunit.toUpperCase();autoSN()}
-  ["unit","date","so","soname","borrow","tunit","hm","sneng","snchs","cust","ind","pic","hp","lok","branch","jarak","call","tdep","tarr","tfin","toff","backlog","noted","kendala"].forEach(k=>{if(o[k])$(k).value=o[k]});
+  ["unit","date","so","soname","borrow","tunit","hm","sneng","snchs","cust","ind","pic","hp","lok","branch","jarak","call","tdep","tarr","tfin","toff","backlog","noted","kendala","comp","sol"].forEach(k=>{if(o[k])$(k).value=o[k]});
   if(o["@warranty"])mpRadio("warranty",o["@warranty"]);
   if(o["@status"])mpRadio("status",o["@status"]);
   if(o["@tjob"]){document.querySelectorAll("input[name=tjob]").forEach(x=>x.checked=false);if(!mpRadio("tjob",o["@tjob"]))$("tjobx").value=o["@tjob"].toUpperCase()}
@@ -1945,6 +1950,10 @@ function bdBox(sn,n){const a=bdActive(sn),can=(!document.documentElement.classLi
    <div class="hmf bdf" data-bdef="${esc(sn)}" hidden><div class="f"><label>Jalan lagi tanggal</label><input type="date" class="bdd" value="${today()}" max="${today()}" min="${a.from}"></div><button type="button" class="pri2" data-bdendgo="${esc(sn)}">Simpan</button></div>`
    :`<div class="hmf bdf" data-bdf="${esc(sn)}" hidden><div class="f"><label>Breakdown sejak</label><input type="date" class="bdd" value="${today()}" max="${today()}"></div>${stSel()}<div class="f"><label>Alasan breakdown *</label><input class="bdn" autocapitalize="characters" placeholder="Mis. ENGINE CANT START, HOSE BOOM BOCOR"></div><button type="button" class="pri2" data-bdgo="${esc(sn)}">Simpan</button></div>`):"";
   return {ban,btn,form}}
+/* ===== batas Due/Overdue (jam) · DUE|ALL berlaku semua HP ===== */
+function DUECFG(){let o=null;try{o=(PU()["DUE|ALL"]||{}).oils;o=o&&o.due}catch(e){}const d=o&&isFinite(+o.d)?Math.max(0,+o.d):50,v=o&&isFinite(+o.o)?Math.max(0,+o.o):100;return {d,o:v,by:o&&o.by||"",at:o&&o.at||""}}
+async function dueSave(d,o){const x={d,o,by:whoAmI(),at:today()};if(SRV()){await api({action:"pset",key:"DUE|ALL",sn:"",date:today(),svc:"DUE",type:"",unit:"",parts:[],oils:{due:x},by:String(x.by).slice(0,40),newpn:[]})}else if(!window.TRIAL)throw new Error("butuh internet");const m=PU();m["DUE|ALL"]={key:"DUE|ALL",parts:[],oils:{due:x},by:x.by};ST.set("lj_pu",m)}
+function dueHTML(){const c=DUECFG(),own=OWNP();return `<div class="dueb"><div class="t">⏱ Batas Due &amp; Overdue</div>${own?`<div class="duer"><label>Due mulai<input type="number" inputmode="numeric" min="0" max="2000" step="10" id="dueD" value="${c.d}"><i>jam sebelum jadwal</i></label><label>Overdue jika lewat<input type="number" inputmode="numeric" min="0" max="2000" step="10" id="dueO" value="${c.o}"><i>jam dari jadwal</i></label></div><button type="button" class="pri2" id="dueGo">Simpan batas</button>`:""}<div class="hn"><b class="dz s">⚠ DUE</b> = ${c.d} jam sebelum jadwal${c.o?` s/d lewat ${c.o} jam`:""} · <b class="dz l">⛔ OVERDUE</b> = lewat ${c.o?"lebih dari "+c.o+" jam":"jadwal"}${own?" · berlaku untuk semua HP":""}</div></div>`}
 function nextOf(sn,I){const ev=svcData(sn).acc.filter(e=>e.hm!=null&&e.d);if(!ev.length)return null;const L=ev[0],cs=shortCust((bySN.get(sn)||[])[5]),jk=JK()[cs];
   const pts=[...ev].reverse();let rate=null;const old=pts.find(e=>dDays(e.d,L.d)>=7);if(old&&L.hm>old.hm)rate=(L.hm-old.hm)/dDays(old.d,L.d);
   const R=HMU()[sn];let rd=null;
@@ -1954,7 +1963,7 @@ function nextOf(sn,I){const ev=svcData(sn).acc.filter(e=>e.hm!=null&&e.d);if(!ev
   let pkg=Math.floor((L.pkg||0)/I)*I+I;while(pkg<=L.hm)pkg+=I;
   const base=rd||{hm:L.hm,date:L.d},down=bdDown(sn,base.date,today()),bda=bdActive(sn);
   const due=pkg,est=base.hm+rate*Math.max(0,dDays(base.date,today())-down),left=due-est,days=left/rate;
-  const dd=new Date((bda?today():base.date)+"T00:00:00");dd.setDate(dd.getDate()+Math.round(bda?Math.max(0,left)/rate:(due-base.hm)/rate+down));let st=dDays(L.d,today())>60&&days<0?"x":days<0?"l":days<=7?"s":"a";if(bda)st="b";
+  const dd=new Date((bda?today():base.date)+"T00:00:00");dd.setDate(dd.getDate()+Math.round(bda?Math.max(0,left)/rate:(due-base.hm)/rate+down));const DC=DUECFG();let st=dDays(L.d,today())>60&&days<0?"x":left<-DC.o?"l":left<=DC.d?"s":"a";if(bda)st="b";
   const ds=dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0");
   return {L,pkg,due,rate,rd,base,cs,src,est:Math.round(est),left:Math.round(left),days:Math.round(days),date:ds,st,down:Math.round(down),bd:bda}}
 function hmTop(sn,n){const R=HMU()[sn],L=n.L;let b={hm:L.hm,date:L.d,by:"service"};if(R&&R.hm!=null&&(+R.hm>b.hm||(+R.hm===b.hm&&R.date>b.date)))b={hm:+R.hm,date:R.date,by:R.by||""};
@@ -1972,10 +1981,10 @@ function renderNext(){nsiUI();const I=NSI();document.querySelectorAll("input[nam
   const tot=cnt.l+cnt.s+cnt.a+cnt.x+cnt.b,B=(k,c,t,n)=>`<button type="button" class="nf ${c}${f===k?" on":""}" data-nsf="${k}">${t} <b>${n}</b></button>`;
   $("nsum").innerHTML=B("","nb-all","Semua",tot)+B("segera","nb-s","⚠ Due",cnt.s)+B("lewat","nb-l","⛔ Overdue",cnt.l)+(cnt.b?B("bd","nb-b","🔧 Breakdown",cnt.b):"");
   const lab={l:"⛔ OVERDUE",s:"⚠ DUE",a:"✓ AMAN",x:"⏸ DATA LAMA",b:"🔧 BREAKDOWN"},cls={l:"nb-l",s:"nb-s",a:"nb-a",x:"nb-x",b:"nb-b"};
-  if(CS){const lv=n=>{if(n.st==="b")return 3;const l=n.due-n.est;return l<-100?2:l<=50?1:0};rows.sort((a,b)=>lv(b.n)-lv(a.n)||a.n.date.localeCompare(b.n.date));
+  if(CS){const lv=n=>{if(n.st==="b")return 3;const l=n.due-n.est;const DC=DUECFG();return l<-DC.o?2:l<=DC.d?1:0};rows.sort((a,b)=>lv(b.n)-lv(a.n)||a.n.date.localeCompare(b.n.date));
    const cc=[0,0,0,0];rows.forEach(x=>cc[lv(x.n)]++);$("cwOpen").hidden=false;$("cwN").textContent=cc[2]+cc[1]?String(cc[2]+cc[1]):"";$("cwN").className=cc[2]?"r":"y";
    const CWL=[["Schedule","ico-g","✓"],["Due","ico-y","!"],["Overdue","ico-r","!"],["Breakdown","ico-b","🔧"]],fv=CWF;
-   $("cwBox").innerHTML=`<div class="cwl">${[2,1,0].concat(cc[3]?[3]:[]).map(k=>`<button type="button" class="cw cw${k}${fv===k?" on":""}" data-cwf="${k}"><i class="${CWL[k][1]}">${CWL[k][2]}</i> ${CWL[k][0]} <b>${cc[k]}</b></button>`).join("")}${fv!=null?'<button type="button" class="cw cwa" data-cwf="">Semua</button>':""}</div><p class="hn" style="margin:0 0 8px"><b>Overdue</b> = lewat lebih dari 100 jam dari jadwal · <b>Due</b> = 50 jam lagi sampai 100 jam lewat jadwal · <b>Schedule</b> = masih terjadwal</p>`;
+   $("cwBox").innerHTML=`<div class="cwl">${[2,1,0].concat(cc[3]?[3]:[]).map(k=>`<button type="button" class="cw cw${k}${fv===k?" on":""}" data-cwf="${k}"><i class="${CWL[k][1]}">${CWL[k][2]}</i> ${CWL[k][0]} <b>${cc[k]}</b></button>`).join("")}${fv!=null?'<button type="button" class="cw cwa" data-cwf="">Semua</button>':""}</div><p class="hn" style="margin:0 0 8px"><b>Overdue</b> = lewat lebih dari ${DUECFG().o} jam dari jadwal · <b>Due</b> = ${DUECFG().d} jam lagi sampai ${DUECFG().o} jam lewat jadwal · <b>Schedule</b> = masih terjadwal</p>`;
    const R2=fv==null?rows:rows.filter(x=>lv(x.n)===fv);
    $("nlist").innerHTML=(R2.length?R2.map(({sn,unit,type,n})=>{const L2=lv(n),left=n.due-n.est;return `<div class="pc cwc${L2}">
    <div class="cwb cwb${L2}">${L2===3?`<i class="ico-b">🔧</i> BREAKDOWN sejak ${fd(n.bd.from)}`:L2===2?`<i class="ico-r">!</i> OVERDUE · lewat ${-left} jam dari jadwal`:L2===1?`<i class="ico-y">!</i> DUE · ${left>=0?`${left} jam lagi`:`lewat ${-left} jam`}`:`<i class="ico-g">✓</i> SCHEDULE · ${left} jam lagi`}</div>
@@ -2277,6 +2286,7 @@ let SOKEY="";try{SOKEY=sessionStorage.getItem("lj_sok")||""}catch(e){}
 const soSet=b=>{window._so=b?1:0;try{b?sessionStorage.setItem("lj_so","1"):sessionStorage.removeItem("lj_so")}catch(e){}};
 const tmin=t=>{if(!t)return null;const[h,m]=t.split(":").map(Number);return h*60+m};
 function dur(a,b){a=tmin(a);b=tmin(b);if(a==null||b==null)return "";let d=b-a;if(d<0)d+=1440;return Math.floor(d/60)+":"+String(d%60).padStart(2,"0")}
+function soNm(f){const raw=f.soname||f.mech||"";try{const L=mechList(raw);if(L.length&&L.every(m=>m.full))return L.map(m=>m.full).join(", ")}catch(e){}return String(raw).toUpperCase()}
 function soRow(x,i){
   const f=x.f||{},job=(x.job||"").toUpperCase(),h=psHours(job);
   let gg=job,jt="REPAIR",comp="",sol="",jen="";
@@ -2290,8 +2300,8 @@ function soRow(x,i){
   const br=String(f.branch||"SANY PERKASA ASERA").toUpperCase(),branch=br.includes("ASERA")?"ASERA":br;
   const war=f.warranty?(f.warranty==="WARRANTY"?"Y":"N"):"";
   const row=[i+1,"CN",branch,fdate(x.date),f.cust||x.cust,"SITE KS",f.tunit||x.type,f.snunit||x.sn,war,[f.pic,f.hp].filter(Boolean).join(" ").toUpperCase(),f.hm||"",gg,
-    fdate(x.date)+(f.tdep?" "+f.tdep:""),f.tdep||"",f.tarr||"",dur(f.tarr,f.tfin),f.toff||"",(f.soname||f.mech||"").toUpperCase(),(f.djobx||"").toUpperCase(),
-    f.unit||x.unit,f.sneng||"",f.snchs||"",jt,fin?"Completed":"",fin?"RFU":String(f.status||"").toUpperCase(),"Active",comp,sol,jen,f.so||""];
+    fdate(x.date)+(f.tdep?" "+f.tdep:""),f.tdep||"",f.tarr||"",dur(f.tarr,f.tfin),f.toff||"",soNm(f),(f.djobx||"").toUpperCase(),
+    f.unit||x.unit,f.sneng||"",f.snchs||"",jt,fin?"Completed":"",fin?"RFU":String(f.status||"").toUpperCase(),"Active",String(f.comp||comp).toUpperCase(),String(f.sol||sol).toUpperCase(),jen,f.so||""];
   Object.entries(x.o||{}).forEach(([c,val])=>row[+c]=val);row[0]=i+1;
   return row.map(c=>c==null?"":String(c));
 }
@@ -2766,7 +2776,7 @@ function renderDash(){const box=$("dashBox");if(!box)return;const T=today(),R=DR
   const tc=Object.entries(cat).map(([c,n])=>n+" "+(c==="Maintenance/Service"?"service":c.toLowerCase())).join(" · ")||"belum ada";
   box.innerHTML=`<div class="hn" style="margin-bottom:8px">${fd(T)} · data ${Array.isArray(SOD)&&SOD.length?"server":"HP ini"}</div><div class="dk">
    <div data-dgo="rekap"><small>Laporan hari ini</small><b>${td.length}</b><small>${tc}</small></div>
-   <div class="${ov?"r":"gr"}" data-dgo="next"><small>Unit overdue</small><b>${ov}</b><small>${soon} due ≤ 7 hari</small></div>
+   <div class="${ov?"r":"gr"}" data-dgo="next"><small>Unit overdue</small><b>${ov}</b><small>${soon} due</small></div>
    <div class="${ap?"y":"gr"}" data-dot="ap"><small>Approval menunggu</small><b>${ap}</b><small>service · akun · PN · usulan</small></div>
    <div class="${inv?"y":"gr"}" data-dot="inv"><small>Stock customer</small><b>${inv}</b><small>PN habis / menipis</small></div></div>
    <div class="dbx"><h4>Mekanik hari ini</h4>${mk.map(x=>`<div class="dli"><span>${esc(x.m)}</span><span>${x.n?`${x.n} job${x.last?` · selesai ${esc(x.last)}`:""}`:'<span class="pill pr">belum lapor</span>'}</span></div>`).join("")}</div>
@@ -2969,7 +2979,7 @@ $("soBody").onclick=async e=>{const id=e.target.dataset.sodel;if(!id)return;if(!
 /* --- impor laporan dari pesan WhatsApp (tanpa server) --- */
 const WAKEY={nounit:"unit",date:"date",noso:"so",noborrowing:"borrow",borrowing:"borrow",customername:"cust",pic:"pic",nohp:"hp",lokasi:"lok",branch:"branch",jarak:"jarak",industry:"ind",warranty:"warranty",
  typejob:"job",detailjob:"djobx",typeunit:"tunit",snunit:"snunit",snengine:"sneng",snchasis:"snchs",snchassis:"snchs",hm:"hm",mechanic:"mech",callcustreq:"call",callcustomerrequest:"call",
- timedeparture:"tdep",timearrived:"tarr",timefinished:"tfin",arriveoffice:"toff",backtooffice:"toff",backoffice:"toff",statusjob:"status",backlogpart:"backlog",backlog:"backlog",noted:"noted",kendala:"kendala"};
+ timedeparture:"tdep",timearrived:"tarr",timefinished:"tfin",arriveoffice:"toff",backtooffice:"toff",backoffice:"toff",statusjob:"status",backlogpart:"backlog",backlog:"backlog",noted:"noted",kendala:"kendala",component:"comp",solution:"sol"};
 function waTime(t){const m=String(t).match(/(\d{1,2})[.:](\d{2})/);return m?m[1].padStart(2,"0")+":"+m[2]:""}
 function waDate(t){const m=String(t).match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(!m)return "";const y=m[3].length===2?"20"+m[3]:m[3];return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")}
 function parseWA(text){
@@ -2992,6 +3002,7 @@ function parseWA(text){
     f.status=(GROUPS.status.find(x=>x.toLowerCase()===String(f.status||"").toLowerCase()))||f.status||"";
     if(f.snunit&&!bySN.get(norm(f.snunit))){const a=norm(f.snunit),c=UNITS.filter(u=>{const b=norm(u[0]);if(b.length!==a.length)return false;let d=0;for(let i=0;i<a.length&&d<2;i++)if(a[i]!==b[i])d++;return d===1});if(c.length===1)f.snunit=c[0][0];else{const t=a.slice(-5),c2=a.length>=10?UNITS.filter(u=>{const b=norm(u[0]);return b.endsWith(t)&&b.startsWith(a.slice(0,8))}):[];if(c2.length===1)f.snunit=c2[0][0]}}
     const r=bySN.get(norm(f.snunit));if(r){f.warranty=f.warranty||r[6]||"";f.sneng=f.sneng||r[3];f.snchs=f.snchs||r[4];f.tunit=f.tunit||r[2];f.cust=r[5]||f.cust}
+    if(f.comp&&/\//.test(f.comp)){const q=String(f.comp).split("/").map(t=>t.trim());f.comp=q[0];if(!f.sol)f.sol=q[1]||""}
     TEXT.forEach(k=>{if(f[k]==null)f[k]=""});
     return {date:f.date,cust:String(f.cust).toUpperCase(),unit:String(f.unit).toUpperCase(),type:String(f.tunit).toUpperCase(),sn:norm(f.snunit),job,f,src:"wa"};
   });
@@ -3718,4 +3729,105 @@ const _rf=renderFlags;window.renderFlags=function(){FLON=1;let r;try{filt();r=_r
 try{if(g('flList')&&g('flList').innerHTML)renderFlags();else{FLON=1;card();FLON=0}}catch(e){}
 })();
 </script>
+<style>.dueb{padding:10px 12px;border:2px solid #1f5bc0;border-radius:12px;background:#eef4ff;color:#0f2a4f}.dueb .t{font-weight:800;margin-bottom:6px}.duer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.duer label{display:flex;flex-direction:column;font-weight:700;font-size:13.5px;color:#0f2a4f}.duer input{margin:4px 0 2px;padding:9px;border-radius:9px;border:1.5px solid #1f5bc0;font:inherit;font-size:18px;font-weight:800;color:#0f2a4f;background:#fff;text-align:center}.duer i{font-style:normal;font-weight:600;font-size:12.5px;color:#1f2937}.dueb .hn{margin-top:6px;color:#1f2937}.dz{padding:1px 7px;border-radius:999px;white-space:nowrap}.dz.s{background:#fde68a;color:#78350f}.dz.l{background:#fecaca;color:#7f1d1d}#dueGo{width:100%}</style>
+<script>(function(){const R=window.renderNext;if(typeof R!=="function")return;
+window.renderNext=function(){const r=R.apply(this,arguments);const el=document.getElementById("dueF");if(el){const a=document.activeElement;if(!(a&&(a.id==="dueD"||a.id==="dueO")))el.innerHTML=dueHTML()}return r};
+document.addEventListener("click",async e=>{if(!e.target.closest("#dueGo"))return;if(!OWNP())return toast("Khusus admin");
+ const d=Math.round(+document.getElementById("dueD").value),o=Math.round(+document.getElementById("dueO").value);
+ if(!isFinite(d)||!isFinite(o)||d<0||o<0||d>2000||o>2000)return toast("Isi angka jam 0–2000");
+ const b=e.target;b.disabled=true;b.textContent="Menyimpan…";
+ try{await dueSave(d,o);toast("✓ Due "+d+" jam · Overdue lewat "+o+" jam")}catch(er){toast("Gagal: "+er.message)}
+ document.activeElement&&document.activeElement.blur();renderNext();try{renderDash()}catch(x){}});
+if(document.getElementById("nsSec")&&!document.getElementById("nsSec").hidden)try{renderNext()}catch(x){}})();</script>
+<style>
+#compF.auto input,#solF.auto .chip span{background:#e6f6ea}
+#compHint.bad{color:#9b1c1c;font-weight:700}
+.rqbox{margin:8px 0 0;padding:9px 11px;border:2px solid #c0392b;border-radius:10px;background:#fff5f5;color:#7f1d1d;font-weight:700;font-size:14px;line-height:1.45}
+.rqbox b{color:#7f1d1d}
+</style>
+<script>(function(){
+const $$=id=>document.getElementById(id);
+const COMPS=[...document.querySelectorAll("#compL option")].map(o=>o.value);
+const SOLS=["REPLACEMENT","REPAIR","OVERHAUL","MAINTENANCE"];
+const U=x=>String(x||"").trim().toUpperCase();
+const soN=x=>String(x||"").replace(/\D/g,"");
+const fdd=d=>d?String(d).split("-").reverse().join("/"):"-";
+
+/* ---------- Solution: chip <-> input tersembunyi ---------- */
+function solSync(){const s=U($$("sol").value);document.querySelectorAll("input[name=solr]").forEach(x=>x.checked=x.value===s)}
+document.addEventListener("change",e=>{if(e.target.name==="solr"){$$("sol").value=e.target.value;$$("solF").classList.remove("auto","err");try{render()}catch(x){}}});
+
+/* ---------- Component otomatis untuk service / PDI / handover / start up ---------- */
+function fixedComp(){const t=U(radio("tjob")||v("tjobx")),h=psHours(t);
+  if(t==="PDI")return["PDI",""];if(t==="HANDOVER UNIT")return["HANDOVER",""];if(t==="START UP")return["START UP",""];
+  if(h&&pkgFor(h)&&/^PS\s*\d+\s*H$/.test(t))return["SERVICE","MAINTENANCE"];return null}
+function compAuto(){const fx=fixedComp(),fc=$$("compF"),fs=$$("solF");
+  if(fx){$$("comp").value=fx[0];$$("sol").value=fx[1];fc.classList.add("auto");fs.classList.add("auto");fs.hidden=!fx[1]}
+  else{if(fc.classList.contains("auto")){$$("comp").value="";fc.classList.remove("auto")}if(fs.classList.contains("auto")){$$("sol").value="";fs.classList.remove("auto")}fs.hidden=false}
+  solSync();compHint()}
+function compHint(){const c=U($$("comp").value),h=$$("compHint");if(!h)return;const ok=!c||COMPS.includes(c);
+  h.textContent=!c?"Bagian unit yang dikerjakan. Pilih dari daftar.":ok?"":"⚠ Tidak ada di daftar Component. Pilih dari daftar yang muncul saat mengetik.";h.classList.toggle("bad",!ok)}
+const AJ=window.applyJob;if(typeof AJ==="function")window.applyJob=function(){const r=AJ.apply(this,arguments);try{compAuto()}catch(e){}return r};
+const FR=window.fresh;if(typeof FR==="function")window.fresh=function(){const r=FR.apply(this,arguments);try{$$("compF").classList.remove("auto");$$("solF").classList.remove("auto");$$("solF").hidden=false;compHint()}catch(e){}return r};
+document.addEventListener("input",e=>{if(e.target.id==="comp"){$$("compF").classList.remove("auto");compHint()}});
+document.addEventListener("change",e=>{if(e.target.name==="tjob"||e.target.id==="tjobx")setTimeout(compAuto,0)});
+
+/* ---------- Ganti SN: Date, No SO, HM wajib diisi ulang ---------- */
+let SN0="";
+document.addEventListener("focusin",e=>{if(e.target.id==="snunit")SN0=norm(e.target.value)});
+document.addEventListener("change",e=>{if(e.target.id!=="snunit")return;const n=norm(e.target.value);
+  if(SN0&&n!==SN0){["date","so","hm"].forEach(k=>{$$(k).value="";$$(k).closest(".f").classList.add("err")});try{render()}catch(x){}
+    toast("SN unit diganti. Isi ulang Date, No SO, dan HM untuk unit ini.");setTimeout(()=>{try{$$("date").focus()}catch(x){}},50)}
+  SN0=n});
+document.addEventListener("input",e=>{if(["date","so","hm","comp"].includes(e.target.id)&&e.target.value)e.target.closest(".f").classList.remove("err")});
+
+/* ---------- semua laporan yang diketahui HP ini (HP + server) ---------- */
+function allR(){const M=new Map(),dl=new Set(ST.get("lj_sdel")||[]);
+  const add=(x,flat)=>{if(!x||!x.date)return;const f=x.f||{},sn=norm(x.sn||f.snunit||""),uid=x.uid||UIDK({date:x.date,sn,unit:x.unit,job:x.job||""});
+    if(String(uid).startsWith("DEL|")||dl.has(uid))return;
+    const o={uid,date:x.date,sn,unit:x.unit||"",job:U(x.job),so:soN(flat?x.so:f.so),hm:parseFloat(flat?x.hm:f.hm),st:String((flat?(x.status||x.st):f.status)||"").toLowerCase()};
+    const p=M.get(uid);if(!p||(!p.st&&o.st))M.set(uid,o)};
+  try{(ST.get("lj_hist")||[]).forEach(x=>add(x,true))}catch(e){}
+  try{(typeof DRECS==="function"?DRECS():[]).forEach(x=>add(x))}catch(e){}
+  try{REC.all().forEach(x=>add(x))}catch(e){}
+  return [...M.values()]}
+window.rqAll=allR;
+
+/* ---------- aturan sebelum kirim ---------- */
+let EARLY="";
+function bad(id,msg){document.querySelectorAll(".f.err").forEach(e=>e.classList.remove("err"));const f=$$(id)&&$$(id).closest(".f");if(f){f.classList.add("err");f.scrollIntoView({block:"center"})}
+  rqMsg(id,msg);toast(msg.replace(/<[^>]+>/g,""));return false}
+function rqMsg(id,msg){document.querySelectorAll(".rqbox").forEach(e=>e.remove());if(!msg)return;const f=$$(id)&&$$(id).closest(".f");if(f)f.insertAdjacentHTML("beforeend",`<div class="rqbox">${msg}</div>`)}
+window.rqCheck=function(){rqMsg();
+  const date=v("date"),sn=norm(v("snunit")),job=U(radio("tjob")||v("tjobx")),so=soN(v("so")),hm=parseFloat(String(v("hm")).replace(",","."));
+  if(!/^\d{6,}$/.test(so)||soN(v("so")).length!==String(v("so")).replace(/\s/g,"").length)return bad("so","No SO harus berupa angka saja (contoh 2612006871).");
+  $$("so").value=so;
+  if(!(hm>0))return bad("hm","HM harus berupa angka, contoh 1250.");
+  const c=U(v("comp"));if(!COMPS.includes(c))return bad("comp","Component <b>"+esc(c)+"</b> tidak ada di daftar. Pilih dari daftar yang muncul saat mengetik.");
+  $$("comp").value=c;
+  if(!fixedComp()&&!SOLS.includes(U(v("sol"))))return bad("sol","Pilih <b>Solution</b>: REPLACEMENT, REPAIR, OVERHAUL, atau MAINTENANCE.");
+  {const sm=mechList(v("soname"));if(v("soname")&&sm.length&&!sm.every(m=>m.full))return bad("soname","Nama di No SO harus nama mekanik terdaftar (nama lengkap), supaya nama di Service Order seragam.")}
+  /* jam */
+  {const T=[["tdep","Time Departure"],["tarr","Time Arrived"],["tfin","Time Finished"]];for(const[k,n]of T)if(!v(k))return bad(k,n+" wajib diisi.");
+   const m=k=>{const t=v(k);if(!t)return null;const[a,b]=t.split(":").map(Number);return a*60+b};
+   const er=["tdep","tarr","tfin","toff"].filter(k=>{const x=m(k);return x!=null&&x<360});const key=er.map(k=>k+v(k)).join();
+   if(er.length&&EARLY!==key){EARLY=key;const k=er[0],[a,b]=v(k).split(":");return bad(k,`Jam <b>${v(k)}</b> terbaca dini hari. Kalau maksudnya siang, ubah ke <b>${String(+a+12).padStart(2,"0")}:${b}</b>. Kalau memang dini hari, tekan kirim sekali lagi.`)}
+   const seq=[["tdep","Time Departure"],["tarr","Time Arrived"],["tfin","Time Finished"],["toff","Arrive office"]].filter(([k])=>v(k));
+   for(let i=1;i<seq.length;i++){let a=m(seq[i-1][0]),b=m(seq[i][0]);if(b<a&&b<360)b+=1440;if(b<a)return bad(seq[i][0],`<b>${seq[i][1]}</b> (${v(seq[i][0])}) lebih awal dari <b>${seq[i-1][1]}</b> (${v(seq[i-1][0])}). Mungkin terbalik, cek lagi.`)}}
+  /* No SO & HM dibanding laporan lain */
+  const me=UIDK({date,sn,unit:v("unit"),job}),R=allR().filter(x=>x.uid!==me&&!(x.date===date&&x.sn===sn&&x.job===job));
+  const L=x=>`${esc(x.unit||x.sn)} · ${esc(x.job||"-")} · ${fdd(x.date)}`;
+  const same=R.filter(x=>x.so&&x.so===so);
+  {const o=same.find(x=>x.sn&&sn&&x.sn!==sn);if(o)return bad("so",`No SO <b>${so}</b> sudah dipakai unit lain: <b>${L(o)}</b>. Satu No SO hanya untuk satu pekerjaan.`)}
+  {const o=same.find(x=>x.date===date&&x.job!==job);if(o)return bad("so",`No SO <b>${so}</b> sudah dipakai hari ini untuk pekerjaan lain: <b>${L(o)}</b>. Satu No SO hanya untuk satu pekerjaan.`)}
+  const prev=same.filter(x=>x.date!==date);
+  {const o=prev.find(x=>x.job!==job);if(o)return bad("so",`No SO <b>${so}</b> sudah dipakai untuk pekerjaan lain: <b>${L(o)}</b>.`)}
+  {const o=prev.find(x=>x.st==="finish");if(o)return bad("so",`No SO <b>${so}</b> sudah dipakai dan sudah <b>Finish</b>: ${L(o)}. No SO yang sama hanya boleh untuk melanjutkan pekerjaan yang belum Finish.`)}
+  const cont=prev.length>0; // lanjutan pekerjaan yang belum Finish
+  {const o=R.find(x=>x.sn===sn&&x.date!==date&&x.hm===hm&&!(cont&&x.so===so));if(o)return bad("hm",`HM <b>${hm}</b> sudah dilaporkan di tanggal lain: <b>${L(o)}</b>. HM tidak boleh sama di tanggal yang berbeda. Cek lagi HM atau tanggalnya.`)}
+  EARLY="";return true};
+
+/* draft dipulihkan: sinkron chip */
+setTimeout(()=>{try{solSync();compHint();if(fixedComp()&&!v("comp"))compAuto()}catch(e){}},600);
+})();</script>
 </body></html>
